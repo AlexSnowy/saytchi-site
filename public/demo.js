@@ -120,3 +120,52 @@
     calc.addEventListener('input', upd); upd();
   }
 }
+
+/* ===== v3 ===== */
+{
+  const H = document.documentElement;
+  const lang = () => (H.className.includes('L-ru') ? 'ru' : 'uz');
+  const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/ |,/g, ' ');
+  const rib = document.querySelector('.rib'); if (rib) H.style.setProperty('--ribh', rib.offsetHeight + 'px');
+  // появление + счётчики
+  const count = el => { const to = parseFloat(el.dataset.to), dec = to % 1 ? 1 : 0, t0 = performance.now();
+    const f = now => { const k = Math.min(1, (now - t0) / 1600), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = dec ? v.toFixed(1) : fmt(v); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); e.target.querySelectorAll('.cnum').forEach(count); io.unobserve(e.target); }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  // таймер до конца недели
+  const cd = document.querySelector('.cdw');
+  if (cd) { const end = new Date(); end.setDate(end.getDate() + ((7 - end.getDay()) % 7)); end.setHours(23, 59, 59, 0);
+    const tick = () => { let s = Math.max(0, (end - new Date()) / 1000 | 0); const v = { d: s / 86400 | 0, h: (s % 86400) / 3600 | 0, m: (s % 3600) / 60 | 0, s: s % 60 };
+      for (const k in v) cd.querySelector(`[data-u="${k}"]`).textContent = k === 'd' ? v[k] : String(v[k]).padStart(2, '0'); };
+    tick(); setInterval(tick, 1000); }
+  // до/после
+  document.querySelectorAll('.ba').forEach(b => { const r = b.querySelector('input'); const u = () => b.style.setProperty('--p', r.value + '%'); r.addEventListener('input', u); u();
+    let shown = false; new IntersectionObserver(([e]) => { if (e.isIntersecting && !shown) { shown = true; let v = 50, d = 1, n = 0; const a = setInterval(() => { v += d * 2; if (v > 70 || v < 30) d = -d, n++; r.value = v; u(); if (n > 2 && Math.abs(v - 50) < 2) clearInterval(a); }, 30); } }, { threshold: .5 }).observe(b); });
+  // банкет
+  const bq = document.querySelector('.bq');
+  if (bq) { const r = bq.querySelector('input[type=range]'); const u = () => { const g = +r.value, p = +bq.querySelector('[name=tier]:checked').value; bq.querySelector('.bqg').textContent = g; bq.querySelector('.bqt').textContent = fmt(g * p); };
+    bq.addEventListener('input', u); bq.addEventListener('change', u); u(); }
+  // рассрочка
+  const ins = document.querySelector('.inst');
+  if (ins) { let p = +ins.querySelector('.isv .chip').dataset.p; const r = ins.querySelector('input[type=range]');
+    const u = () => { ins.querySelector('.im').textContent = r.value; ins.querySelector('.ipm').textContent = fmt(p / r.value); };
+    ins.querySelectorAll('.isv .chip').forEach(c => c.onclick = () => { ins.querySelectorAll('.isv .chip').forEach(x => x.classList.toggle('on', x === c)); p = +c.dataset.p; u(); });
+    r.addEventListener('input', u); u(); }
+  // сертификат
+  const gf = document.querySelector('.gift2');
+  if (gf) { gf.querySelectorAll('.gam .chip').forEach(c => c.onclick = () => { gf.querySelectorAll('.gam .chip').forEach(x => x.classList.toggle('on', x === c)); gf.querySelector('.gsum').textContent = fmt(+c.dataset.a); });
+    const n = gf.querySelector('.gnm input'); n.addEventListener('input', () => gf.querySelector('.gto i').textContent = n.value || '—'); }
+  // размер
+  const sq = document.querySelector('.szq');
+  if (sq) { const h = sq.querySelector('.rh'), w = sq.querySelector('.rw'), f = sq.querySelector('.sf'), o = sq.querySelector('.szr'); let last = '';
+    const u = () => { sq.querySelector('.sh').textContent = h.value; sq.querySelector('.sw').textContent = w.value;
+      const bmi = w.value / Math.pow(h.value / 100, 2) + (h.value - 170) / 12 + (f.checked ? 2 : 0); const s = ['XS', 'S', 'M', 'L', 'XL', 'XXL'][Math.max(0, Math.min(5, Math.floor((bmi - 17) / 2.6)))];
+      if (s !== last) { o.textContent = s; o.classList.add('pop'); setTimeout(() => o.classList.remove('pop'), 300); last = s; } };
+    sq.addEventListener('input', u); u(); }
+  // открыто сейчас (Ташкент UTC+5)
+  document.querySelectorAll('.oh').forEach(o => { const hr = (new Date().getUTCHours() + 5) % 24, op = hr >= +o.dataset.o && hr < +o.dataset.c;
+    o.classList.toggle('cl', !op); o.querySelector('.ohy').hidden = !op; o.querySelector('.ohn').hidden = op; });
+  // плавающая кнопка
+  const fab = document.querySelector('.dfab'), bk = document.querySelector('#book');
+  if (fab) addEventListener('scroll', () => { const y = scrollY > innerHeight * .8 && bk.getBoundingClientRect().top > innerHeight; fab.classList.toggle('on', y); }, { passive: true });
+}
