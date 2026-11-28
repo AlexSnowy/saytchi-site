@@ -1,4 +1,4 @@
-# SAYTCHI
+# MIJOZ BOR (mijozbor.uz)
 
 Сайт (`public/`: uz — главная, /ru/, /en/) + приём заявок `/api/lead` → Telegram-бот (`worker.js`).
 Деплой: Cloudflare Workers Builds из этого репозитория. Секрет `TG_TOKEN` задаётся в Cloudflare → Settings → Variables.

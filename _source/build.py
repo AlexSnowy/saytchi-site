@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Сборка сайта SAYTCHI. python3 build.py [--preview]
+"""Сборка сайта MIJOZ BOR. python3 build.py [--preview]
 --preview: ссылки вида .../index.html (для просмотра в артефакте). Без флага — чистые URL для хостинга."""
 import os, re, sys, json, shutil, html
 from content import *
@@ -11,7 +11,7 @@ DOM = CONFIG["domain"]
 TG = CONFIG["telegram"]
 
 # ---------- Новый узбекский алфавит (закон 21.10.2026): oʻ→ö, gʻ→ğ, sh→ş, ch→ç ----------
-PROTECT = ["SAYTCHI", "saytchi", "Click", "WhatsApp"]
+PROTECT = ["MIJOZ BOR", "SAYTCHI", "saytchi", "Click", "WhatsApp"]
 def nu(s):
     if not isinstance(s, str):
         return s
@@ -130,7 +130,7 @@ def header(lang, slug, cur):
     nav = "".join(f'<a href="{home}{a}">{E(t)}</a>' for t, a in zip(u["nav"], anchors))
     langs = "".join(f'<a href="{rel(cur, page_path(l, slug))}" hreflang="{l}" class="{"on" if l == lang else ""}">{LANG_LABEL[l]}</a>' for l in LANGS)
     return f'''<header class="top"><div class="wrap topin">
-<a class="logo" href="{home}" aria-label="{CONFIG['brand']}">{logo_svg()}<span>SAYTCHI</span></a>
+<a class="logo" href="{home}" aria-label="{CONFIG['brand']}">{logo_svg()}<span>MIJOZ<b>BOR</b></span></a>
 <nav class="nav" id="nav">{nav}</nav>
 <div class="langs">{langs}</div>
 <a class="btn sm" href="#lead">{E(u["cta"])}</a>
@@ -163,7 +163,7 @@ def footer(lang, cur):
     u = UI[lang]
     links = "".join(f'<a href="{rel(cur, page_path(lang, s[1]))}">{E(SV[s[0]][lang]["name"])}</a>' for s in SERVICES)
     return f'''<footer class="foot"><div class="wrap footin">
-<div><a class="logo" href="{rel(cur, page_path(lang))}">{logo_svg()}<span>SAYTCHI</span></a><p>{E(u["footer"])}</p></div>
+<div><a class="logo" href="{rel(cur, page_path(lang))}">{logo_svg()}<span>MIJOZ<b>BOR</b></span></a><p>{E(u["footer"])}</p></div>
 <div class="fl"><b>{E(u["services"])}</b>{links}</div>
 <div class="fl"><b>Telegram</b><a href="https://t.me/{TG}">@{TG}</a><a href="tel:{CONFIG["phone_raw"]}">{CONFIG["phone"]}</a><a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a></div>
 </div><div class="wrap copy">© 2026 {CONFIG["brand"]}. {E(u["rights"])}</div></footer>
@@ -344,13 +344,13 @@ def build_demo(d):
     msg = f"Salom! {d['name']['ru']} demo-saytini 50% chegirma bilan olmoqchiman / Хочу демо-сайт {d['name']['ru']} со скидкой 50%"
     tg_url = f"https://t.me/{TG}?text=" + re.sub(r"\s", "%20", html.escape(msg, quote=True))
     page = f'''<!DOCTYPE html><html lang="uz" class="L-uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(x["brand"])} — demo | SAYTCHI</title><meta name="robots" content="noindex,follow">
+<title>{E(x["brand"])} — demo | MIJOZ BOR</title><meta name="robots" content="noindex,follow">
 <link rel="icon" href="{rel(cur, 'favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="{rel(cur, 'img/apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{fonts}
 <link rel="stylesheet" href="{rel(cur, 'demo.css')}?v={VER}">
 <style>:root{{--c1:{d['c1']};--c2:{d['c2']};--c3:{d['c3']};--hf:"{hf}",Georgia,serif;--bf:"{bf}",system-ui,sans-serif}}</style></head>
 <body class="d-{d['slug']}">
-<div class="rib"><span>{t(ribbon)}</span><a href="{tg_url}">{t(want)}</a><a class="rb" href="{back}">← SAYTCHI</a></div>
+<div class="rib"><span>{t(ribbon)}</span><a href="{tg_url}">{t(want)}</a><a class="rb" href="{back}">← MIJOZ BOR</a></div>
 <header class="dh"><b class="dl">{E(x["brand"])}</b><nav><a href="#list">{t(x["list_t"])}</a><a href="#book">{t(x["form_t"])}</a></nav>
 <div class="lsw"><button data-l="uz">UZ</button><button data-l="ru">RU</button></div></header>
 <section class="dhero"><div class="dtxt"><h1>{t(x["hero"])}</h1><p>{t(x["sub"])}</p><div class="db"><a class="dbtn" href="#book">{t(x["cta"])}</a><a class="dbtn o" href="#list">{t(x["cta2"])}</a></div></div>
@@ -358,7 +358,7 @@ def build_demo(d):
 <section class="dfeats">{feats}</section>
 <section class="dlist" id="list"><h2>{t(x["list_t"])}</h2><ul>{items}</ul></section>
 <section class="dbook" id="book"><div><h2>{t(x["form_t"])}</h2><p>{t(x["addr"])}</p></div><form onsubmit="event.preventDefault();this.querySelector('.ok').hidden=false">{fields}<button class="dbtn" type="submit">{t(x["cta"])}</button><p class="ok" hidden>✓</p></form></section>
-<footer class="dfoot">© 2026 {E(x["brand"])} · <a href="{back}">made by SAYTCHI</a></footer>
+<footer class="dfoot">© 2026 {E(x["brand"])} · <a href="{back}">made by MIJOZ BOR</a></footer>
 <script>{{const h=document.documentElement;let l='uz';try{{l=localStorage.getItem('dl')||'uz'}}catch(e){{}}const set=v=>{{h.className='L-'+v;h.lang=v;document.querySelectorAll('.lsw button').forEach(b=>b.classList.toggle('on',b.dataset.l===v));try{{localStorage.setItem('dl',v)}}catch(e){{}}}};set(l);document.querySelectorAll('.lsw button').forEach(b=>b.onclick=()=>set(b.dataset.l))}}</script>
 </body></html>'''
     write(cur, page)

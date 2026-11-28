@@ -46,7 +46,8 @@ p{margin:0 0 1em}
 /* шапка */
 .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topin{display:flex;align-items:center;gap:20px;min-height:70px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 21px "Montserrat",var(--bf);letter-spacing:.14em;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 21px "Montserrat",var(--bf);letter-spacing:.12em;color:var(--ink)}
+.logo b{font-weight:500;color:var(--tq);margin-left:.35em}
 .nav{display:flex;gap:22px;margin-left:auto}
 .nav a{text-decoration:none;font-weight:700;color:var(--mut);white-space:nowrap}.nav a:hover{color:var(--ink)}
 .langs{display:flex;background:var(--bg2);border-radius:99px;padding:4px}
