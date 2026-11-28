@@ -102,7 +102,7 @@
   }
 
   // калькулятор ремонта
-  const calc = document.querySelector('.calc');
+  const calc = document.querySelector('.dx-calc .calc');
   if (calc) {
     const r = calc.querySelector('input[type=range]');
     const upd = () => {
@@ -162,6 +162,8 @@
       const bmi = w.value / Math.pow(h.value / 100, 2) + (h.value - 170) / 12 + (f.checked ? 2 : 0); const s = ['XS', 'S', 'M', 'L', 'XL', 'XXL'][Math.max(0, Math.min(5, Math.floor((bmi - 17) / 2.6)))];
       if (s !== last) { o.textContent = s; o.classList.add('pop'); setTimeout(() => o.classList.remove('pop'), 300); last = s; } };
     sq.addEventListener('input', u); u(); }
+  // заливка ползунков
+  document.querySelectorAll('.dsp .rng input').forEach(r => { const u = () => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); r.addEventListener('input', u); u(); });
   // открыто сейчас (Ташкент UTC+5)
   document.querySelectorAll('.oh').forEach(o => { const hr = (new Date().getUTCHours() + 5) % 24, op = hr >= +o.dataset.o && hr < +o.dataset.c;
     o.classList.toggle('cl', !op); o.querySelector('.ohy').hidden = !op; o.querySelector('.ohn').hidden = op; });

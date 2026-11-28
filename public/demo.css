@@ -211,7 +211,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ba>img,.bab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bab{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba-old .bab img{filter:grayscale(.85) contrast(.9) brightness(.85) sepia(.25)}
-.ba-warm .bab img{filter:sepia(.55) saturate(.7) brightness(.9)}
+.ba-warm .bab img{filter:sepia(.7) saturate(1.5) hue-rotate(-8deg) brightness(.9) contrast(.92)}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .bah{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;pointer-events:none;box-shadow:0 0 20px #0008}
 .bah:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:24px;font-weight:900;box-shadow:0 10px 30px #0006}
