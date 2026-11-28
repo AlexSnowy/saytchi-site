@@ -431,3 +431,42 @@ h1 em{background:linear-gradient(90deg,var(--tq),#7ef0e1,var(--tq));background-s
 .pb p{margin:16px 0 auto;font-size:16px;font-weight:600;line-height:1.5}
 .pb a{color:#fff;font-weight:800;margin-top:14px}
 .pains .grid4 .pain:nth-child(2) .pico{animation-delay:-1s}.pains .grid4 .pain:nth-child(3) .pico{animation-delay:-2s}.pains .grid4 .pain:nth-child(4) .pico{animation-delay:-3s}
+
+/* ===== «Почему выгодно» — бенто ===== */
+.whyb{background:radial-gradient(800px 500px at 100% 0,#1336b522,transparent 60%),var(--bg2)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:16px}
+.bt{position:relative;overflow:hidden;border-radius:26px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;transition:transform .35s}
+.bt:hover{transform:translateY(-6px) rotate(-.5deg)}
+.bt h3{font:700 clamp(19px,1.7vw,23px)/1.2 var(--hf);margin:0 0 8px;position:relative}
+.bt p{margin:0;opacity:.9;position:relative;font-size:15.5px}
+.bt .big{position:absolute;right:18px;top:10px;font:800 clamp(48px,6vw,88px)/1 var(--hf);opacity:.22;letter-spacing:-.03em;pointer-events:none}
+.bt1{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#ff4b3a,#ff2d55 60%,#b3123a)}
+.bt1 .big{opacity:.95;top:22px;left:26px;right:auto;font-size:clamp(72px,10vw,150px);color:#fff;text-shadow:0 20px 50px #0004;animation:floaty 5s ease-in-out infinite}
+.bt2{grid-column:span 2;background:linear-gradient(90deg,#0c1433ee,#0c143366),var(--ph) center/cover}
+.bt3{background:linear-gradient(150deg,#18c3b0,#0e8f80)}
+.bt4{background:#ffd60a;color:#0c1433}.bt4 .big{opacity:.35}
+.bt5{grid-column:span 2;background:linear-gradient(120deg,#1336b5,#2853e8)}
+.bt5 .big{font-size:clamp(34px,4.5vw,64px);opacity:.3}
+.bt6{grid-column:span 2;background:var(--card);color:var(--ink);border:2px dashed var(--tq)}.bt6 .big{color:var(--tq);opacity:.5}
+@media (max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bt1{grid-row:span 1;min-height:280px}}
+@media (max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.bt1,.bt2,.bt5,.bt6{grid-column:auto}}
+/* ===== «Как всё будет» — таймлайн ===== */
+.tlband{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.tl{position:relative;margin-top:30px}
+.tlline{position:absolute;left:0;right:0;top:34px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.tlline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tq),var(--sun),var(--red));transition:width 2.2s cubic-bezier(.3,.7,.2,1)}
+.tl.in .tlline i{width:100%}
+.tlsteps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.tlsteps li{display:flex;flex-direction:column;align-items:flex-start}
+.tld{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:6px solid var(--bg2);box-shadow:0 0 0 3px var(--tq),0 16px 30px -12px #0c143366;position:relative;z-index:1}
+.tld b{font:800 28px var(--hf);background:linear-gradient(135deg,var(--tq),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tlsteps li:nth-child(2) .tld{box-shadow:0 0 0 3px #8fd36a,0 16px 30px -12px #0c143366}
+.tlsteps li:nth-child(3) .tld{box-shadow:0 0 0 3px var(--sun),0 16px 30px -12px #0c143366}
+.tlsteps li:nth-child(4) .tld{box-shadow:0 0 0 3px var(--red),0 16px 30px -12px #0c143366;animation:pulse3 2s infinite}
+@keyframes pulse3{50%{transform:scale(1.08)}}
+.tlt{margin:16px 0 8px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px}
+.tlsteps h3{font:700 20px/1.2 var(--hf);margin:0 0 6px}
+.tlsteps p{color:var(--mut);margin:0}
+.tlcta{margin-top:34px;text-align:center}
+@media (max-width:860px){.tlline{left:34px;right:auto;top:0;bottom:0;width:6px;height:auto}.tlline i{width:100%;height:0;transition:height 2.2s}.tl.in .tlline i{height:100%}
+ .tlsteps{grid-template-columns:minmax(0,1fr);gap:26px}.tlsteps li{display:grid;grid-template-columns:74px 1fr;column-gap:16px}.tld{grid-row:span 3}.tlt{justify-self:start;margin-top:4px}}

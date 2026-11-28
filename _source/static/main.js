@@ -86,7 +86,7 @@
   document.querySelectorAll('.pain').forEach(c => c.addEventListener('click', e => { if (!e.target.closest('a')) c.classList.toggle('flip'); }));
 
   // ===== появление блоков при прокрутке =====
-  const auto = '.pain,.card,.how li,.why,.steps li,.demo,.stats div,.faq details,.ptab tr,.cmp tbody tr,.band h2,.band .sub,.pcard,.ticks li,.chips span';
+  const auto = '.tl,.bt,.pain,.card,.how li,.why,.steps li,.tlsteps li,.demo,.stats div,.faq details,.ptab tr,.cmp tbody tr,.band h2,.band .sub,.pcard,.ticks li,.chips span';
   document.querySelectorAll(auto).forEach(el => {
     if (el.closest('.xp')) return;
     el.classList.add('rv');

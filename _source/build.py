@@ -272,10 +272,10 @@ def build_home(lang):
               faq_schema(h["faq"])]}
     pains = "".join(f'''<div class="pain" tabindex="0"><div class="pin"><div class="pf"><span class="pico">{icon("pain" + str(i+1), "ic big")}</span><h3>{E(t)}</h3><span class="pflip">{E(W[lang]["flip"])}</span></div><div class="pb"><span class="pico ok">{icon("check", "ic big")}</span><p>{E(d)}</p><a href="#lead">{E(UI[lang]["cta"])} →</a></div></div></div>''' for i, (_, t, d) in enumerate(h["pains"]))
     how = "".join(f'<li><span class="hn">{n}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for n, t, d in h["how"])
-    why = "".join(f'<div class="why">{icon("check")}<div><h3>{E(t)}</h3><p>{E(d)}</p></div></div>' for t, d in h["why"])
+    why = "".join(f'<div class="bt bt{i+1}"><span class="big">{E(W[lang]["why_big"][i])}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate(h["why"]))
     cmp_head = "".join(f'<th{" class=us" if i == 3 else ""}>{E(c)}</th>' for i, c in enumerate(h["cmp_cols"]))
     cmp_rows = "".join("<tr>" + "".join(f'<td{" class=us" if i == 3 else ""}>{E(c)}</td>' for i, c in enumerate(r)) + "</tr>" for r in h["cmp_rows"])
-    steps = "".join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p></li>' for t, d in h["steps"])
+    steps = "".join(f'<li><span class="tld"><b>{i+1}</b></span><span class="tlt">{E(W[lang]["st_time"][i])}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(h["steps"]))
     faq = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in h["faq"])
     chips = "".join(f'<span>{icon("check")}{E(c)}</span>' for c in h["chips"])
     stats = "".join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in h["stats"])
@@ -318,11 +318,11 @@ def build_home(lang):
 
 <section class="band" id="prices"><div class="wrap pricewrap"><div><h2>{E(u["price_title"])}</h2><p class="sub">{E(h["faq"][0][1])}</p><a class="btn" href="#lead">{E(u["cta"])}</a></div>{price_table(lang)}</div></section>
 
-<section class="band soft"><div class="wrap"><h2>{E(h["why_t"])}</h2><div class="grid3 whys">{why}</div></div></section>
+<section class="band soft whyb"><div class="wrap"><h2>{E(h["why_t"])}</h2><div class="bento" style="--ph:url('{U(IMG["hero"], 900, 700)}')">{why}</div></div></section>
 
 <section class="band"><div class="wrap"><h2>{E(h["cmp_t"])}</h2><div class="scroll"><table class="cmp stack"><thead><tr>{cmp_head}</tr></thead><tbody>{cmp_rows}</tbody></table></div></div></section>
 
-<section class="band soft"><div class="wrap"><h2>{E(u["steps_title"])}</h2><ol class="steps">{steps}</ol></div></section>
+<section class="band tlband"><div class="wrap"><h2>{E(u["steps_title"])}</h2><div class="tl"><div class="tlline"><i></i></div><ol class="tlsteps">{steps}</ol></div><div class="tlcta"><a class="btn big" href="#lead">{E(W[lang]["st_now"])} →</a></div></div></section>
 
 <section class="band" id="faq"><div class="wrap faqwrap"><h2>{E(u["faq"])}</h2><div class="faq">{faq}</div></div></section>
 <div class="arrowband">{arrow(w["ar3"], "l")}</div>
