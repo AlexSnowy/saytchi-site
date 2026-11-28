@@ -91,11 +91,18 @@
   fitMarq(); addEventListener('load', fitMarq); addEventListener('resize', fitMarq);
   if (document.fonts) document.fonts.ready.then(fitMarq);
 
+  // карусель готовых сайтов
+  document.querySelectorAll('.rdwrap').forEach(w => {
+    const t = w.querySelector('.rdtrack'), step = () => (t.querySelector('.rd') || t).getBoundingClientRect().width + 22;
+    w.querySelector('.prev').addEventListener('click', () => t.scrollBy({ left: -step(), behavior: 'smooth' }));
+    w.querySelector('.next').addEventListener('click', () => t.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
+
   // карточки «Знакомо?» переворачиваются по нажатию на телефоне
   document.querySelectorAll('.pain').forEach(c => c.addEventListener('click', e => { if (!e.target.closest('a')) c.classList.toggle('flip'); }));
 
   // ===== появление блоков при прокрутке =====
-  const auto = '.tl,.bt,.pain,.card,.how li,.why,.steps li,.tlsteps li,.demo,.stats div,.faq details,.ptab tr,.cmp tbody tr,.band h2,.band .sub,.pcard,.ticks li,.chips span';
+  const auto = '.tl,.bt,.rdperks,.upts li,.pain,.card,.how li,.why,.steps li,.tlsteps li,.demo,.stats div,.faq details,.ptab tr,.cmp tbody tr,.band h2,.band .sub,.pcard,.ticks li,.chips span';
   document.querySelectorAll(auto).forEach(el => {
     if (el.closest('.xp')) return;
     el.classList.add('rv');

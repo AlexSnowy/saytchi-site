@@ -4,7 +4,7 @@
 import os, re, sys, json, shutil, html
 from content import *
 from demos import D
-from wow import W, IMG
+from wow import W, IMG, RD, BUL, URG
 from demo_extra import X
 
 PREVIEW = "--preview" in sys.argv
@@ -36,7 +36,8 @@ def nu_deep(x):
     if isinstance(x, dict): return {k: nu_deep(v) for k, v in x.items()}
     return x
 
-UI["uz"] = nu_deep(UI["uz"]); HOME["uz"] = nu_deep(HOME["uz"]); W["uz"] = nu_deep(W["uz"])
+UI["uz"] = nu_deep(UI["uz"]); HOME["uz"] = nu_deep(HOME["uz"]); W["uz"] = nu_deep(W["uz"]); RD["uz"] = nu_deep(RD["uz"]); URG["uz"] = nu_deep(URG["uz"])
+for _k in BUL: BUL[_k]["uz"] = nu_deep(BUL[_k]["uz"])
 for k in SV:
     _pr = SV[k]["uz"]["prices"]
     SV[k]["uz"] = nu_deep(SV[k]["uz"])
@@ -253,16 +254,32 @@ def price_table(lang):
     return f'<table class="ptab"><thead><tr><th>{E(head_[0])}</th><th class="num">{E(head_[1])}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
 
 def demo_cards(lang, cur):
-    u = UI[lang]
+    u, r = UI[lang], RD[lang]
     out = []
     for d in DEMOS:
         href = rel(cur, f"demo/{d['slug']}/")
-        out.append(f'''<article class="demo" style="--c1:{d['c1']};--c2:{d['c2']};--c3:{d['c3']}">
-<a class="shot" href="{href}"><span class="mini"><i></i><i></i><i></i></span><span class="sk"><b></b><i></i><i></i><em></em></span><img src="{U(PHOTOS[d['slug']][0], 600, 450)}" srcset="{U(PHOTOS[d['slug']][0], 600, 450)} 1x, {U(PHOTOS[d['slug']][0], 1200, 900)} 2x" alt="{E(d['name'][lang])}" loading="lazy" onerror="this.remove()"><span class="shotname">{E(D[d['slug']]['brand'])}</span><span class="off">−50%</span></a>
-<div class="dbody"><small>{E(d['kind'][lang])}</small><h3>{E(d['name'][lang])}</h3><p><b>{E(W[lang]["inc"])}</b> {E(X[d['slug']]["includes"]["uz" if lang == "uz" else "ru"] if lang != "en" else d['feat']['en'])}</p>
-<div class="dp"><s>{E(fmt(d['old'], lang))}</s><b>{E(fmt(d['new'], lang))}</b></div>
-<div class="dact"><a class="btn sm ghost" href="{href}">{E(u['look'])}</a><a class="btn sm" href="#lead" data-pick="{E(u['f_opts'][5])} — {E(d['name'][lang])}">{E(u['buy'])}</a></div></div></article>''')
-    return "".join(out)
+        ph = PHOTOS[d["slug"]]
+        bul = "".join(f'<li>{icon("check")}{E(x)}</li>' for x in BUL[d["slug"]][lang])
+        save = fmt(d["old"] - d["new"], lang)
+        out.append(f'''<article class="rd" style="--c1:{d['c1']};--c2:{d['c2']};--c3:{d['c3']}">
+<a class="rdpic" href="{href}"><img class="m" src="{U(ph[0], 900, 640)}" alt="{E(d['name'][lang])}" loading="lazy"><img class="s" src="{U(ph[1], 400, 300)}" alt="" loading="lazy">
+<span class="rdbrand">{E(D[d['slug']]['brand'])}</span><span class="rdoff">−50%</span><span class="rdlive">{E(r["live"])} ↗</span></a>
+<div class="rdbody"><small>{E(d['kind'][lang])}</small><h3>{E(d['name'][lang])}</h3><ul>{bul}</ul>
+<div class="rdprice"><s>{E(fmt(d['old'], lang))}</s><b>{E(fmt(d['new'], lang))}</b><em>{E(r["save"])}: {E(save)}</em></div>
+<p class="rdmeta">⚡ {E(r["days"])} · {E(r["until"])}</p>
+<div class="rdact"><a class="btn" href="#lead" data-pick="{E(u['f_opts'][5])} — {E(d['name'][lang])}">{E(u['buy'])}</a><a class="btn ghost" href="{href}">{E(u['look'])}</a></div></div></article>''')
+    perks = "".join(f'<span>{icon("check")}{E(p)}</span>' for p in r["perks"])
+    return f'''<div class="rdwrap"><button class="rdnav prev" aria-label="{E(r["prev"])}">←</button><div class="rdtrack">{"".join(out)}</div><button class="rdnav next" aria-label="{E(r["next"])}">→</button></div>
+<div class="rdperks"><b>{E(r["perks_t"])}</b>{perks}</div>'''
+
+def urgent_band(lang):
+    g = URG[lang]
+    pts = "".join(f'<li>{icon("check")}{E(p)}</li>' for p in g["pts"])
+    msg = re.sub(r"\s", "%20", html.escape(g["msg"], quote=True))
+    bolt = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M36 4 10 36h18l-4 24 26-34H32z" fill="currentColor"/></svg>'
+    return f'''<section class="band urgent"><div class="wrap urgin"><div class="ubolt">{bolt}<span>24h</span></div>
+<div><h2 class="rv">{E(g["t"])}</h2><p class="lead-p rv">{E(g["p"])}</p><ul class="upts">{pts}</ul>
+<a class="btn big" href="https://t.me/{TG}?text={msg}">{icon("tg")} {E(g["btn"])}</a></div></div></section>'''
 
 def build_home(lang):
     h, u = HOME[lang], UI[lang]
@@ -272,7 +289,7 @@ def build_home(lang):
               faq_schema(h["faq"])]}
     pains = "".join(f'''<div class="pain" tabindex="0"><div class="pin"><div class="pf"><span class="pico">{icon("pain" + str(i+1), "ic big")}</span><h3>{E(t)}</h3><span class="pflip">{E(W[lang]["flip"])}</span></div><div class="pb"><span class="pico ok">{icon("check", "ic big")}</span><p>{E(d)}</p><a href="#lead">{E(UI[lang]["cta"])} →</a></div></div></div>''' for i, (_, t, d) in enumerate(h["pains"]))
     how = "".join(f'<li><span class="hn">{n}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for n, t, d in h["how"])
-    why = "".join(f'<div class="bt bt{i+1}"><span class="big">{E(W[lang]["why_big"][i])}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate(h["why"]))
+    why = "".join(f'<div class="bt bt{i+1}"><span class="big">{E(W[lang]["why_big"][i])}<small>{E(W[lang]["why_cap"][i])}</small></span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate(h["why"]))
     cmp_head = "".join(f'<th{" class=us" if i == 3 else ""}>{E(c)}</th>' for i, c in enumerate(h["cmp_cols"]))
     cmp_rows = "".join("<tr>" + "".join(f'<td{" class=us" if i == 3 else ""}>{E(c)}</td>' for i, c in enumerate(r)) + "</tr>" for r in h["cmp_rows"])
     steps = "".join(f'<li><span class="tld"><b>{i+1}</b></span><span class="tlt">{E(W[lang]["st_time"][i])}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(h["steps"]))
@@ -312,10 +329,10 @@ def build_home(lang):
 
 <div class="arrowband">{arrow(w["ar2"], "r")}</div>
 <section class="band ready" id="ready"><div class="wrap">
-<div class="rhead"><div><span class="tag">{E(u["promo_badge"].replace("🎄 ", ""))}</span><h2>{E(h["promo_t"])}</h2><p class="sub">{E(h["promo_sub"])}</p></div>
+<div class="rhead"><div><span class="tag">{E(u["promo_badge"].replace("🎄 ", ""))}</span><h2>{E(RD[lang]["t"])}</h2><p class="sub">{E(h["promo_sub"])}</p></div>
 <div class="cdbox"><small>{E(u["promo_left"])}</small><div class="cd big" data-end="{CONFIG["promo_end"]}" data-l="{E(u['d'])}|{E(u['h'])}|{E(u['m'])}|{E(u['s'])}"></div></div></div>
-<div class="demos">{demo_cards(lang, cur)}</div></div></section>
-
+{demo_cards(lang, cur)}</div></section>
+{urgent_band(lang)}
 <section class="band" id="prices"><div class="wrap pricewrap"><div><h2>{E(u["price_title"])}</h2><p class="sub">{E(h["faq"][0][1])}</p><a class="btn" href="#lead">{E(u["cta"])}</a></div>{price_table(lang)}</div></section>
 
 <section class="band soft whyb"><div class="wrap"><h2>{E(h["why_t"])}</h2><div class="bento" style="--ph:url('{U(IMG["hero"], 900, 700)}')">{why}</div></div></section>
@@ -359,7 +376,7 @@ def build_service(lang, k, slug, pk):
 <section class="band"><div class="wrap two"><div><h2>{E(u["get"])}</h2><ul class="ticks">{get}</ul></div><div><h2>{E(u["who"])}</h2><ul class="ticks">{who}</ul></div></div></section>
 <section class="band blue"><div class="wrap"><h2>{E(u["steps_title"])}</h2><ol class="steps light">{steps}</ol></div></section>
 <section class="band"><div class="wrap faqwrap"><h2>{E(u["faq"])}</h2><div class="faq">{faq}</div></div></section>
-<section class="band soft"><div class="wrap"><h2>{E(HOME[lang]["promo_t"])}</h2><div class="demos">{demo_cards(lang, cur)}</div><div class="others">{others}</div></div></section>
+<section class="band soft"><div class="wrap"><h2>{E(RD[lang]["t"])}</h2>{demo_cards(lang, cur)}<div class="others">{others}</div></div></section>
 {lead_form(lang)}
 </main>
 {footer(lang, cur)}'''
