@@ -46,11 +46,16 @@
     const n = f.n.value.trim(), p = f.p.value.trim(), w = pick || f.w.value;
     btn.disabled = true;
     let sent = false;
-    try {
-      const r = await fetch(f.dataset.api, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ n, p, w, hp: f.hp.value, lang: f.dataset.lang, page: location.pathname }) });
-      sent = r.ok && (await r.json()).ok;
-    } catch (_) {}
+    const body = JSON.stringify({ n, p, w, hp: f.hp.value, lang: f.dataset.lang, page: location.pathname });
+    for (const api of f.dataset.api.split('|')) {
+      try {
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 9000);
+        const r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ctl.signal });
+        clearTimeout(tm);
+        sent = r.ok && (await r.json()).ok;
+      } catch (_) {}
+      if (sent) break;
+    }
     ok.hidden = false; ok.textContent = '';
     if (sent) {
       ok.textContent = '✓ ' + f.dataset.ok;
