@@ -2,7 +2,7 @@
 # ВСЕ НАСТРОЙКИ БРЕНДА — здесь. Поменяй и пересобери: python3 build.py
 CONFIG = {
     "brand": "SAYTCHI",
-    "domain": "https://saytchi.uz",
+    "domain": "https://mijozbor.uz",
     "telegram": "THEPLAN_UZ",          # без @
     "phone": "+998 91 006-00-16",
     "phone_raw": "+998910060016",

@@ -2,5 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /demo/
 
-Sitemap: https://saytchi.uz/sitemap.xml
-Host: https://saytchi.uz
+Sitemap: https://mijozbor.uz/sitemap.xml
+Host: https://mijozbor.uz
