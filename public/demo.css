@@ -290,3 +290,4 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
  .dsteps ol,.dtl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.dsteps ol:before{display:none}.mos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.look{grid-template-columns:repeat(2,minmax(0,1fr))}.ba{aspect-ratio:4/3}.dsp{border-radius:0}}
 @media (max-width:520px){.cdw span{min-width:0;flex:1;padding:8px 4px}.cdw b{font-size:24px}.dfab span{display:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+.ba-warm img{object-position:100% 35%}
