@@ -4,6 +4,7 @@
 import os, re, sys, json, shutil, html
 from content import *
 from demos import D
+from wow import W, IMG
 
 PREVIEW = "--preview" in sys.argv
 OUT = "/home/claude/out_preview" if PREVIEW else "/home/claude/out"
@@ -34,7 +35,7 @@ def nu_deep(x):
     if isinstance(x, dict): return {k: nu_deep(v) for k, v in x.items()}
     return x
 
-UI["uz"] = nu_deep(UI["uz"]); HOME["uz"] = nu_deep(HOME["uz"])
+UI["uz"] = nu_deep(UI["uz"]); HOME["uz"] = nu_deep(HOME["uz"]); W["uz"] = nu_deep(W["uz"])
 for k in SV:
     _pr = SV[k]["uz"]["prices"]
     SV[k]["uz"] = nu_deep(SV[k]["uz"])
@@ -54,6 +55,11 @@ def fmt(n, lang):
 import content as _c; _c.fmt = fmt
 
 E = html.escape
+def U(pid, w, h=None):
+    return f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w={w}" + (f"&h={h}" if h else "") + "&q=80"
+def SRCSET(pid):
+    return ", ".join(f"{U(pid, w)} {w}w" for w in (640, 960, 1400, 2000))
+
 import time
 VER = str(int(time.time()))
 
@@ -141,14 +147,33 @@ def logo_svg():
     return '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'brand','mark.txt')).read() + '</svg>'
 
 def promo_bar(lang):
-    u = UI[lang]
-    return f'''<div class="promo"><div class="wrap promoin"><b>{E(u["promo_badge"].replace("🎄 ", ""))}</b><span>{E(HOME[lang]["promo_t"])}</span>
-<span class="cd" data-end="{CONFIG["promo_end"]}" data-l="{E(u['d'])}|{E(u['h'])}|{E(u['m'])}|{E(u['s'])}"></span><a href="#ready">→</a></div></div>'''
+    u, w = UI[lang], W[lang]
+    gift = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg>'
+    return f'''<div class="promo"><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i>
+<div class="wrap promoin"><span class="gift">{gift}</span><b class="pt">{E(w["promo_t"])}</b><span class="px">{E(w["promo_x"])}</span>
+<span class="cd chips" data-end="{CONFIG["promo_end"]}" data-l="{E(u['d'])}|{E(u['h'])}|{E(u['m'])}|{E(u['s'])}"></span>
+<a class="pbtn" href="#ready">{E(w["promo_btn"])} →</a></div></div>'''
+
+def arrow(text, side="l"):
+    return f'''<div class="guide {side} rv"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="ap" d="M10 8 C 60 6, 96 26, 92 70"/><path class="ah" d="M78 58 L92 74 L104 56"/></svg><span>{E(text)}</span></div>'''
+
+def exit_popup(lang):
+    w, u = W[lang], UI[lang]
+    return f'''<div class="xp" id="xp" hidden role="dialog" aria-modal="true" aria-labelledby="xpt"><div class="xpbg" data-x></div>
+<div class="xpbox"><button class="xpclose" data-x aria-label="{E(w["ex_close"])}">×</button>
+<div class="xpimg"><img src="{U(IMG["team"], 700, 900)}" alt="" loading="lazy"><span class="xpbadge">−30%</span></div>
+<div class="xpbody"><h2 id="xpt">{E(w["ex_t"])}</h2><p>{E(w["ex_s"])}</p>
+<div class="xptimer"><small>{E(w["ex_left"])}</small><b class="xpcd">60:00</b></div>
+<form class="form xpform" data-tg="{TG}" data-api="{CONFIG["lead_api"]}" data-lang="{lang}" data-ok="{E(w["ex_ok"])}" data-w="{E(w["ex_w"])}"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+<label>{E(u["f_name"])}<input name="n" required autocomplete="name"></label>
+<label>{E(u["f_phone"])}<input name="p" type="tel" required autocomplete="tel" placeholder="+998"></label>
+<input type="hidden" name="w" value="{E(w["ex_w"])}">
+<button class="btn big" type="submit">{E(w["ex_btn"])}</button><small>{E(w["ex_note"])}</small><p class="ok" hidden></p></form></div></div></div>'''
 
 def lead_form(lang):
     u = UI[lang]
     opts = "".join(f"<option>{E(o)}</option>" for o in u["f_opts"])
-    return f'''<section class="band lead" id="lead"><div class="wrap leadin">
+    return f'''<section class="band lead" id="lead" style="--bgimg:url('{U(IMG["team"], 1600)}')"><div class="wrap leadin">
 <div><h2>{E(u["form_title"])}</h2><p>{E(u["form_sub"])}</p>
 <div class="contacts"><a class="btn ghost" href="https://t.me/{TG}">{icon("tg")} @{TG}</a><a class="btn ghost" href="tel:{CONFIG["phone_raw"]}">{icon("phone")} {CONFIG["phone"]}</a></div></div>
 <form class="form" data-tg="{TG}" data-api="{CONFIG["lead_api"]}" data-lang="{lang}" data-ok="{E(u["f_ok"])}"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
@@ -168,6 +193,7 @@ def footer(lang, cur):
 <div class="fl"><b>Telegram</b><a href="https://t.me/{TG}">@{TG}</a><a href="tel:{CONFIG["phone_raw"]}">{CONFIG["phone"]}</a><a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a></div>
 </div><div class="wrap copy">© 2026 {CONFIG["brand"]}. {E(u["rights"])}</div></footer>
 <a class="fab" href="https://t.me/{TG}" aria-label="Telegram">{icon("tg")}</a>
+{exit_popup(lang)}
 <script src="{rel(cur, 'main.js')}?v={VER}" defer></script></body></html>'''
 
 def org_schema(lang):
@@ -208,7 +234,7 @@ def services_grid(lang, cur):
     for k, slug, _, pk, monthly in SERVICES:
         s = SV[k][lang]
         price = frm(lang, pk) + (u["month"] if pk in MONTHLY_KEYS else "")
-        cards.append(f'''<a class="card sv" href="{rel(cur, page_path(lang, slug))}">{icon(SV_ICON[k], "ic big")}<h3>{E(s["name"])}</h3><p>{E(s["short"])}</p><div class="pr">{E(price)}</div><span class="more">{E(u["more"])} →</span></a>''')
+        cards.append(f'''<a class="card sv" href="{rel(cur, page_path(lang, slug))}"><span class="cimg"><img src="{U(IMG[k], 640, 360)}" srcset="{U(IMG[k], 640, 360)} 1x, {U(IMG[k], 1280, 720)} 2x" alt="{E(s["name"])}" loading="lazy"></span>{icon(SV_ICON[k], "ic big")}<h3>{E(s["name"])}</h3><p>{E(s["short"])}</p><div class="pr">{E(price)}</div><span class="more">{E(u["more"])} →</span></a>''')
     return "".join(cards)
 
 def price_table(lang):
@@ -223,11 +249,6 @@ def price_table(lang):
             rows.append(f'<tr><td>{E(label)}</td><td class="num">{E(frm(lang, key))}{E(per)}</td></tr>')
     head_ = {"uz": nu("Xizmat|Narx"), "ru": "Услуга|Цена", "en": "Service|Price"}[lang].split("|")
     return f'<table class="ptab"><thead><tr><th>{E(head_[0])}</th><th class="num">{E(head_[1])}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
-
-def U(pid, w, h=None):
-    return f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w={w}" + (f"&h={h}" if h else "") + "&q=80"
-def SRCSET(pid):
-    return ", ".join(f"{U(pid, w)} {w}w" for w in (640, 960, 1400, 2000))
 
 def demo_cards(lang, cur):
     u = UI[lang]
@@ -257,6 +278,9 @@ def build_home(lang):
     chips = "".join(f'<span>{icon("check")}{E(c)}</span>' for c in h["chips"])
     stats = "".join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in h["stats"])
     art = hero_art(lang).replace("{IMG}", "../" * cur.count("/"))
+    w = W[lang]
+    marq = "".join(f'<span>{E(x)}</span><i>✦</i>' for x in w["marq"])
+    stb = "".join(f'<div class="rv"><b>{E(a)}</b><span>{E(c)}</span></div>' for a, c in w["st_b"])
     body = f'''<body>
 {promo_bar(lang)}
 {header(lang, "", cur)}
@@ -266,14 +290,25 @@ def build_home(lang):
 <div class="chips">{chips}</div>
 <div class="hbtn"><a class="btn big" href="#lead">{E(u["cta"])}</a><a class="btn big ghost" href="https://t.me/{TG}">{icon("tg")} {E(u["cta_tg"])}</a></div></div>
 {art}
-</div><div class="wrap stats">{stats}</div></section>
+</div><div class="wrap stats">{stats}</div>
+<a class="scrolldown" href="#studio" aria-label="↓"><i></i></a></section>
+
+<div class="marq" aria-hidden="true"><div class="mtrack">{marq}{marq}</div></div>
+
+<section class="band studio" id="studio"><div class="wrap stwrap">
+<div class="stpics rv"><img class="p1" src="{U(IMG["team2"], 900, 1100)}" alt="" loading="lazy"><img class="p2" src="{U(IMG["work"], 700, 500)}" alt="" loading="lazy">
+<span class="fb fb1">{icon("chart")}<b>{E(w["badge1"])}</b></span><span class="fb fb2">{icon("tg")}<b>{E(w["badge2"])}</b></span></div>
+<div class="sttext"><span class="tag2 rv">{E(w["st_tag"])}</span><h2 class="rv">{E(w["st_t"])}</h2><p class="lead-p rv">{E(w["st_p"])}</p>
+<div class="stnums">{stb}</div><a class="btn big rv" href="#lead">{E(u["cta"])} →</a></div></div></section>
 
 <section class="band pains"><div class="wrap"><h2>{E(h["pain_t"])}</h2><div class="grid4">{pains}</div></div></section>
 
 <section class="band" id="services"><div class="wrap"><h2>{E(h["serv_t"])}</h2><p class="sub">{E(h["serv_sub"])}</p><div class="grid3">{services_grid(lang, cur)}</div></div></section>
 
+{arrow(w["ar1"], "l")}
 <section class="band blue" id="how"><div class="wrap"><h2>{E(h["how_t"])}</h2><ol class="how">{how}</ol></div></section>
 
+<div class="arrowband">{arrow(w["ar2"], "r")}</div>
 <section class="band ready" id="ready"><div class="wrap">
 <div class="rhead"><div><span class="tag">{E(u["promo_badge"].replace("🎄 ", ""))}</span><h2>{E(h["promo_t"])}</h2><p class="sub">{E(h["promo_sub"])}</p></div>
 <div class="cdbox"><small>{E(u["promo_left"])}</small><div class="cd big" data-end="{CONFIG["promo_end"]}" data-l="{E(u['d'])}|{E(u['h'])}|{E(u['m'])}|{E(u['s'])}"></div></div></div>
@@ -288,6 +323,7 @@ def build_home(lang):
 <section class="band soft"><div class="wrap"><h2>{E(u["steps_title"])}</h2><ol class="steps">{steps}</ol></div></section>
 
 <section class="band" id="faq"><div class="wrap faqwrap"><h2>{E(u["faq"])}</h2><div class="faq">{faq}</div></div></section>
+<div class="arrowband">{arrow(w["ar3"], "l")}</div>
 {lead_form(lang)}
 </main>
 {footer(lang, cur)}'''

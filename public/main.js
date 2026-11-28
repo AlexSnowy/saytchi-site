@@ -12,7 +12,9 @@
     const end = new Date(el.dataset.end).getTime(), l = (el.dataset.l || 'd|h|m|s').split('|');
     let t = Math.max(0, end - Date.now()) / 1000;
     const d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = Math.floor(t % 60);
-    el.textContent = `${d} ${l[0]} ${String(h).padStart(2, '0')} ${l[1]} ${String(m).padStart(2, '0')} ${l[2]} ${String(s).padStart(2, '0')} ${l[3]}`;
+    const p = n => String(n).padStart(2, '0');
+    if (el.classList.contains('chips')) el.innerHTML = `<em>${d}<small>${l[0]}</small></em><em>${p(h)}<small>${l[1]}</small></em><em>${p(m)}<small>${l[2]}</small></em><em>${p(s)}<small>${l[3]}</small></em>`;
+    else el.textContent = `${d} ${l[0]} ${p(h)} ${l[1]} ${p(m)} ${l[2]} ${p(s)} ${l[3]}`;
   });
   if (cds.length) { tick(); setInterval(tick, 1000); }
 
@@ -60,6 +62,7 @@
     if (sent) {
       ok.textContent = '✓ ' + f.dataset.ok;
       f.reset(); pick = '';
+      try { localStorage.setItem('lead_sent', '1'); } catch (_) {}
       try { if (typeof gtag === 'function') gtag('event', 'generate_lead'); } catch (_) {}
     } else {
       const url = `https://t.me/${f.dataset.tg}?text=${encodeURIComponent(`${n}\n${p}\n${w}`)}`;
@@ -68,4 +71,65 @@
     }
     btn.disabled = false;
   }));
+
+  // ===== появление блоков при прокрутке =====
+  const auto = '.pain,.card,.how li,.why,.steps li,.demo,.stats div,.faq details,.ptab tr,.cmp tbody tr,.band h2,.band .sub,.pcard,.ticks li,.chips span';
+  document.querySelectorAll(auto).forEach(el => {
+    if (el.closest('.xp')) return;
+    el.classList.add('rv');
+    const sib = [...el.parentElement.children].indexOf(el);
+    el.style.setProperty('--d', Math.min(sib, 8) * 0.08 + 's');
+  });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+  document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  // ===== 3D-наклон карточек (только мышь) =====
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.card,.demo,.stats div').forEach(c => {
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+      });
+      c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+    });
+  }
+
+  // ===== окно при уходе: −30% на 1 час =====
+  const xp = document.getElementById('xp');
+  if (xp) {
+    const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) { return null; } };
+    const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (_) { return null; } };
+    const t0 = Date.now();
+    let timerId = null;
+    const xcd = xp.querySelector('.xpcd');
+    const tickX = () => {
+      const st = +ls('xp_start') || Date.now();
+      const left = Math.max(0, 3600 - Math.floor((Date.now() - st) / 1000));
+      xcd.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+    };
+    const open = () => {
+      if (!xp.hidden || ss('xp_shown') || ls('lead_sent')) return;
+      if (Date.now() - t0 < 8000) return;
+      ss('xp_shown', '1');
+      if (!ls('xp_start')) ls('xp_start', String(Date.now()));
+      tickX(); timerId = setInterval(tickX, 1000);
+      xp.hidden = false; document.body.style.overflow = 'hidden';
+      setTimeout(() => xp.querySelector('input[name=n]').focus({ preventScroll: true }), 400);
+    };
+    const close = () => { xp.hidden = true; document.body.style.overflow = ''; clearInterval(timerId); };
+    xp.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', close));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !xp.hidden) close(); });
+    // компьютер: курсор ушёл к вкладкам/крестику
+    document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 4) open(); });
+    // телефон: резкая прокрутка вверх или 40 секунд без заявки
+    let lastY = scrollY, lastT = Date.now();
+    addEventListener('scroll', () => {
+      const y = scrollY, t = Date.now();
+      if (lastY - y > 140 && t - lastT < 250 && y > 400) open();
+      lastY = y; lastT = t;
+    }, { passive: true });
+    if (matchMedia('(pointer:coarse)').matches) setTimeout(open, 40000);
+  }
 }
