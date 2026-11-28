@@ -393,7 +393,6 @@ h1 em{background:linear-gradient(90deg,var(--tq),#7ef0e1,var(--tq));background-s
  .promo{font-size:13px}.promo .px,.promo .pt{display:none}.promo .gift{width:28px;height:28px}
  .cd.chips em{min-width:34px;padding:2px 5px;font-size:13px}
  .promo .pbtn{padding:6px 12px;font-size:13px}
- .res:nth-of-type(n+3){display:none}
  .win .res:last-child{display:none}
  .guide svg{width:70px;height:56px}.guide span{margin-bottom:30px;font-size:14px}
  .xpbox{grid-template-columns:minmax(0,1fr)}.xpimg{min-height:150px}
