@@ -3,9 +3,9 @@
 CONFIG = {
     "brand": "SAYTCHI",
     "domain": "https://saytchi.uz",
-    "telegram": "saytchi_uz",          # без @
-    "phone": "+998 90 000-00-00",       # ЗАМЕНИТЬ
-    "phone_raw": "+998900000000",       # ЗАМЕНИТЬ
+    "telegram": "THEPLAN_UZ",          # без @
+    "phone": "+998 91 006-00-16",
+    "phone_raw": "+998910060016",
     "email": "hello@saytchi.uz",
     "promo_end": "2027-01-01T00:00:00+05:00",
 }
