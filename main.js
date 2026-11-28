@@ -39,19 +39,28 @@
     if (sel) sel.selectedIndex = 5;
   }));
 
-  // заявка → Telegram с готовым текстом
-  document.querySelectorAll('.form').forEach(f => f.addEventListener('submit', e => {
+  // заявка → обработчик (бот шлёт в Telegram); если не дошла — открываем Telegram с готовым текстом
+  document.querySelectorAll('.form').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
+    const btn = f.querySelector('button'), ok = f.querySelector('.ok');
     const n = f.n.value.trim(), p = f.p.value.trim(), w = pick || f.w.value;
-    const txt = `${n}\n${p}\n${w}\n(${location.pathname})`;
-    const url = `https://t.me/${f.dataset.tg}?text=${encodeURIComponent(txt)}`;
-    const ok = f.querySelector('.ok');
-    ok.hidden = false;
-    ok.innerHTML = '';
-    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Telegram →';
-    ok.append('✓ ', a);
-    try { if (typeof gtag === 'function') gtag('event', 'generate_lead'); } catch (_) {}
-    try { if (typeof ym === 'function') ym(0, 'reachGoal', 'lead'); } catch (_) {}
-    a.click();
+    btn.disabled = true;
+    let sent = false;
+    try {
+      const r = await fetch(f.dataset.api, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ n, p, w, hp: f.hp.value, lang: f.dataset.lang, page: location.pathname }) });
+      sent = r.ok && (await r.json()).ok;
+    } catch (_) {}
+    ok.hidden = false; ok.textContent = '';
+    if (sent) {
+      ok.textContent = '✓ ' + f.dataset.ok;
+      f.reset(); pick = '';
+      try { if (typeof gtag === 'function') gtag('event', 'generate_lead'); } catch (_) {}
+    } else {
+      const url = `https://t.me/${f.dataset.tg}?text=${encodeURIComponent(`${n}\n${p}\n${w}`)}`;
+      const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Telegram →';
+      ok.append(a); a.click();
+    }
+    btn.disabled = false;
   }));
 }

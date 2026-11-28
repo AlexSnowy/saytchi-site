@@ -149,11 +149,11 @@ def lead_form(lang):
     return f'''<section class="band lead" id="lead"><div class="wrap leadin">
 <div><h2>{E(u["form_title"])}</h2><p>{E(u["form_sub"])}</p>
 <div class="contacts"><a class="btn ghost" href="https://t.me/{TG}">{icon("tg")} @{TG}</a><a class="btn ghost" href="tel:{CONFIG["phone_raw"]}">{icon("phone")} {CONFIG["phone"]}</a></div></div>
-<form class="form" data-tg="{TG}">
+<form class="form" data-tg="{TG}" data-api="{CONFIG["lead_api"]}" data-lang="{lang}" data-ok="{E(u["f_ok"])}"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
 <label>{E(u["f_name"])}<input name="n" required autocomplete="name"></label>
 <label>{E(u["f_phone"])}<input name="p" type="tel" required autocomplete="tel" placeholder="+998"></label>
 <label>{E(u["f_what"])}<select name="w">{opts}</select></label>
-<button class="btn big" type="submit">{icon("tg")} {E(u["f_send"])}</button>
+<button class="btn big" type="submit">{E(u["f_send"])} →</button>
 <small>{E(u["f_note"])}</small><p class="ok" hidden></p>
 </form></div></section>'''
 
