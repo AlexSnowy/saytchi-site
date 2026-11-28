@@ -3,4 +3,3 @@ Allow: /
 Disallow: /demo/
 
 Sitemap: https://mijozbor.uz/sitemap.xml
-Host: https://mijozbor.uz
