@@ -1,0 +1,50 @@
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:16.5px/1.6 var(--bf);background:var(--c3);color:var(--c1);overflow-x:clip}
+.L-uz [lang=ru],.L-ru [lang=uz]{display:none}
+h1,h2{font-family:var(--hf);line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,66px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,42px)}
+a{color:inherit}
+.rib{position:sticky;top:0;z-index:20;background:#ff4b3a;color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:8px 16px;font:600 14px/1.3 system-ui,sans-serif;text-align:center}
+.rib a{background:#fff;color:#ff4b3a;font-weight:800;padding:6px 14px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.rib a.rb{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.dh{display:flex;align-items:center;gap:20px;padding:18px max(5vw,16px);background:var(--c1);color:var(--c3)}
+.dl{font:700 24px var(--hf);color:var(--c2)}
+.dh nav{display:flex;gap:18px;margin-left:auto}.dh nav a{text-decoration:none;font-weight:600;opacity:.85}
+.lsw{display:flex;gap:4px}.lsw button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:99px;min-width:44px;min-height:36px;font-weight:800;cursor:pointer}
+.lsw button.on{background:var(--c2);color:var(--c1);border-color:var(--c2)}
+.dhero{position:relative;min-height:min(80vh,720px);display:grid;align-items:end;background:var(--c1);color:#fff;overflow:hidden}
+.dimg{position:absolute;inset:0}
+.dimg img{width:100%;height:100%;object-fit:cover}
+.dimg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--c1) 2%,color-mix(in srgb,var(--c1) 55%,transparent) 45%,transparent)}
+.dimg.noimg{background:radial-gradient(900px 600px at 80% 10%,var(--c2),transparent 60%),var(--c1)}
+.dtxt{position:relative;padding:clamp(28px,6vw,80px) max(5vw,16px);max-width:900px}
+.dtxt p{font-size:clamp(17px,1.6vw,20px);opacity:.9;max-width:620px}
+.db{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.dbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:99px;background:var(--c2);color:var(--c1);font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:var(--bf)}
+.dbtn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.dfeats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--c2)}
+.df{background:var(--c3);padding:28px max(3vw,16px)}
+.df b{display:block;font:700 20px var(--hf)}.df span{opacity:.75}
+.dlist,.dbook{padding:clamp(44px,7vw,96px) max(5vw,16px);max-width:1100px;margin:0 auto}
+.dlist ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 48px}
+.dlist li{display:flex;align-items:baseline;gap:10px;padding:14px 0;font-size:18px;font-weight:600}
+.dlist li i{flex:1;border-bottom:2px dotted color-mix(in srgb,var(--c1) 30%,transparent)}
+.dlist li b{white-space:nowrap;color:var(--c1);font-family:var(--hf);font-weight:700}
+.dbook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;background:var(--c1);color:var(--c3);max-width:none}
+.dbook form{display:grid;gap:12px;background:var(--c3);color:var(--c1);padding:28px;border-radius:24px}
+.dbook label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.dbook input{font:16px var(--bf);padding:13px 14px;border-radius:12px;border:2px solid color-mix(in srgb,var(--c1) 18%,transparent);background:#fff;min-height:48px}
+.ok{margin:0;font-weight:800;color:green}
+.dfoot{padding:24px;text-align:center;background:var(--c1);color:var(--c3);opacity:.9;font-size:14px;border-top:1px solid #ffffff22}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+/* характер каждого демо */
+.d-salon h1,.d-salon h2{font-style:italic;font-weight:500}
+.d-remont .dbtn{border-radius:8px}.d-remont .df b{text-transform:none}
+.d-magazin .dlist ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.d-magazin .dlist li{flex-direction:column;align-items:flex-start;background:#fff;border-radius:16px;padding:18px}
+.d-magazin .dlist li i{display:none}
+.d-stomatologiya .dbtn{border-radius:14px}
+@media (max-width:760px){.dfeats,.dlist ul,.dbook,.d-magazin .dlist ul{grid-template-columns:minmax(0,1fr)}.dh nav{display:none}.lsw{margin-left:auto}.rib{font-size:13px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
