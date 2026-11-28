@@ -31,7 +31,7 @@ a{color:inherit}
 .dbtn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .dfeats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--c2)}
 .df{background:var(--c3);padding:28px max(3vw,16px)}
-.df b{display:block;font:700 20px var(--hf)}.df span{opacity:.75}
+.df b{display:block;font:700 20px var(--hf)}.df>span{opacity:.75}
 .dlist,.dbook{padding:clamp(44px,7vw,96px) max(5vw,16px);max-width:1100px;margin:0 auto}
 .dlist ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 48px}
 .dlist li{display:flex;align-items:baseline;gap:10px;padding:14px 0;font-size:18px;font-weight:600}
@@ -125,7 +125,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .rad:has(input:checked),.chk:has(input:checked){border-color:var(--c2);background:var(--c3)}
 .rad input,.chk input{width:20px;height:20px;accent-color:var(--c1)}
 .rad span{display:grid}.rad small{opacity:.6}
-.cout{background:var(--c1);color:#fff;border-radius:24px;padding:28px;position:sticky;top:70px}
+.cout{background:var(--c1);color:#fff;border-radius:24px;padding:28px;position:sticky;top:120px;display:grid;gap:6px;align-content:start;justify-items:start}
 .cout small{opacity:.8}.ctot{display:block;font:800 clamp(34px,4vw,48px) var(--hf);color:var(--c2);line-height:1.1;margin:4px 0}
 .cdays{margin:12px 0 20px;font-size:18px}
 .cout form{display:grid;gap:10px}.cout input{font:16px var(--bf);padding:13px;border-radius:12px;border:0;min-height:48px}
@@ -196,12 +196,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .bq{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
 .tiers{display:grid;gap:10px;margin-top:18px}
 .tier input{position:absolute;opacity:0}
-.tier span{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:16px 18px;border-radius:18px;border:2px solid #0001;background:#fff;cursor:pointer;transition:.25s}
-.tier small{grid-column:1;opacity:.7}.tier em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:800;color:var(--c1)}
+.tier>span{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:16px 18px;border-radius:18px;border:2px solid #0001;background:#fff;cursor:pointer;transition:.25s}
+.tier>span>small{grid-column:1;opacity:.7}.tier>span>em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:800;color:var(--c1)}
 .tier input:checked+span{border-color:var(--c2);box-shadow:0 12px 24px -14px var(--c2);transform:translateX(6px)}
 .bqout{border-radius:24px;overflow:hidden;background:var(--c1);color:#fff;display:grid}
 .bqout img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.bqout>div{padding:22px}.bqout b{display:block;font:700 clamp(32px,4vw,48px)/1.1 var(--hf);color:var(--c2)}
+.bqout>div{padding:22px;display:grid;gap:8px;justify-items:start}.bqout b{display:block;font:700 clamp(32px,4vw,48px)/1.1 var(--hf);color:var(--c2)}
 .gift{display:inline-block;background:#ffffff1f;padding:8px 14px;border-radius:99px;font-weight:800;animation:wig 3s infinite}
 .chip.on{border-color:var(--c2);background:var(--c2);color:var(--c1)}
 .ipm,.szr{display:block;font:700 clamp(36px,5vw,64px)/1.1 var(--hf);color:var(--c2)}
@@ -246,7 +246,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes dash{to{background-position:20px 0}}
 .dsteps li{position:relative;text-align:center;display:grid;justify-items:center;gap:6px}
 .dsteps li i{width:60px;height:60px;border-radius:50%;background:var(--c2);color:var(--c1);display:grid;place-items:center;font:800 24px var(--hf);font-style:normal;box-shadow:0 0 0 8px var(--c1),0 0 0 10px color-mix(in srgb,var(--c2) 40%,transparent)}
-.dsteps li b{font:700 20px var(--hf);margin-top:8px}.dsteps li span{opacity:.75}
+.dsteps li b{font:700 20px var(--hf);margin-top:8px}.dsteps li>span{opacity:.75}
 .dsteps li:nth-child(2){transition-delay:.15s}.dsteps li:nth-child(3){transition-delay:.3s}.dsteps li:nth-child(4){transition-delay:.45s}
 /* отзывы */
 .rvs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 20px}
