@@ -406,9 +406,8 @@ h1 em{background:linear-gradient(90deg,var(--tq),#7ef0e1,var(--tq));background-s
 .langs a{display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:42px;padding:0 10px;line-height:1}
 /* лента: жёлтая с чёрными полосами */
 .marq{background:#ffd60a;color:#0c1433;border:0;padding:0;transform:rotate(-1.6deg) scale(1.04);box-shadow:0 18px 40px -20px #0008}
-.marq:before,.marq:after{content:"";display:block;height:12px;background:repeating-linear-gradient(-45deg,#0c1433 0 14px,#ffd60a 14px 28px)}
-.mtrack{display:flex;width:max-content;gap:0;animation:mq 40s linear infinite;padding:14px 0;font:800 clamp(18px,2.4vw,28px) var(--hf);text-transform:uppercase;letter-spacing:.02em}
-.mg{display:flex;gap:28px;padding-right:28px;flex:none}
+.mtrack{display:flex;width:max-content;gap:0;animation:mq 40s linear infinite;padding:0;font:800 clamp(18px,2.4vw,28px) var(--hf);text-transform:uppercase;letter-spacing:.02em}
+.mg{display:flex;align-items:center;gap:28px;padding:26px 28px 26px 0;flex:none;background:repeating-linear-gradient(-45deg,#0c1433 0 14.142px,#ffd60a 14.142px 28.284px) top left/100% 12px no-repeat,repeating-linear-gradient(-45deg,#0c1433 0 14.142px,#ffd60a 14.142px 28.284px) bottom left/100% 12px no-repeat,#ffd60a}
 .mtrack i{color:#0c1433;font-size:.8em}
 .marq:hover .mtrack{animation-play-state:paused}
 /* цена в карточке готового сайта */

@@ -82,6 +82,15 @@
     });
   });
 
+  // лента: ширина группы кратна шагу полос (40px), чтобы полосы шли без шва
+  const fitMarq = () => document.querySelectorAll('.mg').forEach(g => {
+    g.style.paddingRight = '28px';
+    const w = g.getBoundingClientRect().width, add = (40 - (w % 40)) % 40;
+    g.style.paddingRight = (28 + add) + 'px';
+  });
+  fitMarq(); addEventListener('load', fitMarq); addEventListener('resize', fitMarq);
+  if (document.fonts) document.fonts.ready.then(fitMarq);
+
   // карточки «Знакомо?» переворачиваются по нажатию на телефоне
   document.querySelectorAll('.pain').forEach(c => c.addEventListener('click', e => { if (!e.target.closest('a')) c.classList.toggle('flip'); }));
 
