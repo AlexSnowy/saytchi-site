@@ -13,6 +13,7 @@ W = {
   "ex_note": "Ariza qoldirsangiz, biz keyinroq bog'lansak ham chegirma saqlanadi.",
   "ex_left": "Taklif tugashiga:", "ex_btn": "−30% ni band qilish", "ex_ok": "Tayyor! Chegirma siz uchun band qilindi — tez orada bog'lanamiz.",
   "ex_w": "−30% chegirma (chiqishdagi oyna)", "ex_close": "Yopish",
+  "flip": "Yechimimiz →", "sending": "Yuborilmoqda…", "fail": "Internet sekin ishlayapti. Telegramga yozing yoki qo'ng'iroq qiling:", "inc": "Ichida:",
  },
  "ru": {
   "promo_t": "Новогодняя акция", "promo_x": "5 готовых сайтов −50%", "promo_btn": "Забрать скидку",
@@ -26,6 +27,7 @@ W = {
   "ex_note": "Оставьте заявку — скидка сохранится, даже если мы свяжемся с вами позже.",
   "ex_left": "До конца предложения:", "ex_btn": "Забронировать −30%", "ex_ok": "Готово! Скидка закреплена за вами — скоро свяжемся.",
   "ex_w": "Скидка −30% (окно при уходе)", "ex_close": "Закрыть",
+  "flip": "Как решаем →", "sending": "Отправляем…", "fail": "Связь медленная. Напишите в Telegram или позвоните:", "inc": "Внутри:",
  },
  "en": {
   "promo_t": "New Year deal", "promo_x": "5 ready websites −50%", "promo_btn": "Get the discount",
@@ -39,6 +41,7 @@ W = {
   "ex_note": "Leave a request and the discount stays even if we contact you later.",
   "ex_left": "Offer ends in:", "ex_btn": "Reserve −30%", "ex_ok": "Done! The discount is reserved for you — we'll be in touch soon.",
   "ex_w": "−30% discount (exit popup)", "ex_close": "Close",
+  "flip": "How we fix it →", "sending": "Sending…", "fail": "Slow connection. Message us on Telegram or call:", "inc": "Inside:",
  },
 }
 # Фото Unsplash (бесплатная лицензия)

@@ -474,7 +474,7 @@ DEMOS = [
    name={"ru": "Клиника «Oq Tabassum»", "uz": "«Oq Tabassum» klinikasi", "en": "“Oq Tabassum” clinic"},
    kind={"ru": "Стоматология / клиника", "uz": "Stomatologiya / klinika", "en": "Dental / clinic"},
    feat={"ru": "Услуги с ценами, врачи, запись онлайн", "uz": "Narxli xizmatlar, shifokorlar, onlayn yozilish", "en": "Services & prices, doctors, online booking"}),
- dict(slug="salon", img="salon.jpg", old=2_980_000, new=1_490_000, c1="#3a1d2b", c2="#f0a6c0", c3="#fff4f7",
+ dict(slug="salon", img="salon.jpg", old=3_980_000, new=1_990_000, c1="#3a1d2b", c2="#f0a6c0", c3="#fff4f7",
    name={"ru": "Салон «Lola Beauty»", "uz": "«Lola Beauty» saloni", "en": "“Lola Beauty” salon"},
    kind={"ru": "Салон красоты", "uz": "Go'zallik saloni", "en": "Beauty salon"},
    feat={"ru": "Прайс, мастера, портфолио, запись", "uz": "Narxlar, ustalar, portfolio, yozilish", "en": "Price list, masters, portfolio, booking"}),

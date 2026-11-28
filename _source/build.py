@@ -5,6 +5,7 @@ import os, re, sys, json, shutil, html
 from content import *
 from demos import D
 from wow import W, IMG
+from demo_extra import X
 
 PREVIEW = "--preview" in sys.argv
 OUT = "/home/claude/out_preview" if PREVIEW else "/home/claude/out"
@@ -49,6 +50,7 @@ def _demo_uz(x):
     if isinstance(x, dict): return {k: _demo_uz(v) for k, v in x.items()}
     return x
 for k in D: D[k] = _demo_uz(D[k])
+for k in X: X[k] = _demo_uz(X[k])
 _fmt0 = fmt
 def fmt(n, lang):
     return nu(_fmt0(n, lang)) if lang == "uz" else _fmt0(n, lang)
@@ -164,7 +166,7 @@ def exit_popup(lang):
 <div class="xpimg"><img src="{U(IMG["team"], 700, 900)}" alt="" loading="lazy"><span class="xpbadge">−30%</span></div>
 <div class="xpbody"><h2 id="xpt">{E(w["ex_t"])}</h2><p>{E(w["ex_s"])}</p>
 <div class="xptimer"><small>{E(w["ex_left"])}</small><b class="xpcd">60:00</b></div>
-<form class="form xpform" data-tg="{TG}" data-api="{CONFIG["lead_api"]}" data-lang="{lang}" data-ok="{E(w["ex_ok"])}" data-w="{E(w["ex_w"])}"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+<form class="form xpform" data-tg="{TG}" data-api="{CONFIG["lead_api"]}" data-lang="{lang}" data-ok="{E(w["ex_ok"])}" data-w="{E(w["ex_w"])}" data-sending="{E(w["sending"])}" data-fail="{E(w["fail"])}" data-phone="{CONFIG["phone"]}" data-phraw="{CONFIG["phone_raw"]}"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
 <label>{E(u["f_name"])}<input name="n" required autocomplete="name"></label>
 <label>{E(u["f_phone"])}<input name="p" type="tel" required autocomplete="tel" placeholder="+998"></label>
 <input type="hidden" name="w" value="{E(w["ex_w"])}">
@@ -176,7 +178,7 @@ def lead_form(lang):
     return f'''<section class="band lead" id="lead" style="--bgimg:url('{U(IMG["team"], 1600)}')"><div class="wrap leadin">
 <div><h2>{E(u["form_title"])}</h2><p>{E(u["form_sub"])}</p>
 <div class="contacts"><a class="btn ghost" href="https://t.me/{TG}">{icon("tg")} @{TG}</a><a class="btn ghost" href="tel:{CONFIG["phone_raw"]}">{icon("phone")} {CONFIG["phone"]}</a></div></div>
-<form class="form" data-tg="{TG}" data-api="{CONFIG["lead_api"]}" data-lang="{lang}" data-ok="{E(u["f_ok"])}"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+<form class="form" data-tg="{TG}" data-api="{CONFIG["lead_api"]}" data-lang="{lang}" data-ok="{E(u["f_ok"])}" data-sending="{E(W[lang]["sending"])}" data-fail="{E(W[lang]["fail"])}" data-phone="{CONFIG["phone"]}" data-phraw="{CONFIG["phone_raw"]}"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
 <label>{E(u["f_name"])}<input name="n" required autocomplete="name"></label>
 <label>{E(u["f_phone"])}<input name="p" type="tel" required autocomplete="tel" placeholder="+998"></label>
 <label>{E(u["f_what"])}<select name="w">{opts}</select></label>
@@ -257,7 +259,7 @@ def demo_cards(lang, cur):
         href = rel(cur, f"demo/{d['slug']}/")
         out.append(f'''<article class="demo" style="--c1:{d['c1']};--c2:{d['c2']};--c3:{d['c3']}">
 <a class="shot" href="{href}"><span class="mini"><i></i><i></i><i></i></span><span class="sk"><b></b><i></i><i></i><em></em></span><img src="{U(PHOTOS[d['slug']][0], 600, 450)}" srcset="{U(PHOTOS[d['slug']][0], 600, 450)} 1x, {U(PHOTOS[d['slug']][0], 1200, 900)} 2x" alt="{E(d['name'][lang])}" loading="lazy" onerror="this.remove()"><span class="shotname">{E(D[d['slug']]['brand'])}</span><span class="off">−50%</span></a>
-<div class="dbody"><small>{E(d['kind'][lang])}</small><h3>{E(d['name'][lang])}</h3><p>{E(d['feat'][lang])}</p>
+<div class="dbody"><small>{E(d['kind'][lang])}</small><h3>{E(d['name'][lang])}</h3><p><b>{E(W[lang]["inc"])}</b> {E(X[d['slug']]["includes"]["uz" if lang == "uz" else "ru"] if lang != "en" else d['feat']['en'])}</p>
 <div class="dp"><s>{E(fmt(d['old'], lang))}</s><b>{E(fmt(d['new'], lang))}</b></div>
 <div class="dact"><a class="btn sm ghost" href="{href}">{E(u['look'])}</a><a class="btn sm" href="#lead" data-pick="{E(u['f_opts'][5])} — {E(d['name'][lang])}">{E(u['buy'])}</a></div></div></article>''')
     return "".join(out)
@@ -268,7 +270,7 @@ def build_home(lang):
     schema = {"@context": "https://schema.org", "@graph": [org_schema(lang),
               {"@type": "WebSite", "url": abs_url(cur), "name": CONFIG["brand"], "inLanguage": lang},
               faq_schema(h["faq"])]}
-    pains = "".join(f'<div class="pain">{icon("pain" + str(i+1), "ic big")}<h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (_, t, d) in enumerate(h["pains"]))
+    pains = "".join(f'''<div class="pain" tabindex="0"><div class="pin"><div class="pf"><span class="pico">{icon("pain" + str(i+1), "ic big")}</span><h3>{E(t)}</h3><span class="pflip">{E(W[lang]["flip"])}</span></div><div class="pb"><span class="pico ok">{icon("check", "ic big")}</span><p>{E(d)}</p><a href="#lead">{E(UI[lang]["cta"])} →</a></div></div></div>''' for i, (_, t, d) in enumerate(h["pains"]))
     how = "".join(f'<li><span class="hn">{n}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for n, t, d in h["how"])
     why = "".join(f'<div class="why">{icon("check")}<div><h3>{E(t)}</h3><p>{E(d)}</p></div></div>' for t, d in h["why"])
     cmp_head = "".join(f'<th{" class=us" if i == 3 else ""}>{E(c)}</th>' for i, c in enumerate(h["cmp_cols"]))
@@ -293,7 +295,7 @@ def build_home(lang):
 </div><div class="wrap stats">{stats}</div>
 <a class="scrolldown" href="#studio" aria-label="↓"><i></i></a></section>
 
-<div class="marq" aria-hidden="true"><div class="mtrack">{marq}{marq}</div></div>
+<div class="marq" aria-hidden="true"><div class="mtrack"><div class="mg">{marq}{marq}</div><div class="mg">{marq}{marq}</div></div></div>
 
 <section class="band studio" id="studio"><div class="wrap stwrap">
 <div class="stpics rv"><img class="p1" src="{U(IMG["team2"], 900, 1100)}" alt="" loading="lazy"><img class="p2" src="{U(IMG["work"], 700, 500)}" alt="" loading="lazy">
@@ -364,6 +366,46 @@ def build_service(lang, k, slug, pk):
     write(cur, head(lang, slug, s["title"], s["desc"], cur, schema) + body)
 
 # ---------- ДЕМО-САЙТЫ ----------
+def demo_extra(slug, x, t, cur):
+    e = X[slug]; k = e["kind"]
+    unit = x["unit"]
+    def ds(o): return f'data-uz="{E(o["uz"])}" data-ru="{E(o["ru"])}"'
+    head = f'<h2>{t(e["title"])}</h2><p class="dxsub">{t(e["sub"])}</p>'
+    if k == "menu":
+        tabs = "".join(f'<button class="tab{" on" if i == 0 else ""}" data-tab="{i}">{t(tb)}</button>' for i, tb in enumerate(e["tabs"]))
+        cards = "".join(f'''<article class="dish" data-tab="{tb}" data-price="{pr}" {ds(nm)}><img src="{U(ph, 600, 420)}" alt="" loading="lazy"><div><h3>{t(nm)}</h3><b>{pr:,} {t(unit)}</b><button class="add">+ {t(e["add"])}</button></div></article>'''.replace(",", " ") if False else f'''<article class="dish" data-tab="{tb}" data-price="{pr}" {ds(nm)}><img src="{U(ph, 600, 420)}" alt="" loading="lazy"><div><h3>{t(nm)}</h3><b>{format(pr, ",").replace(",", " ")} {t(unit)}</b><button class="add">+ {t(e["add"])}</button></div></article>''' for tb, nm, pr, ph in e["dishes"])
+        body = f'''<div class="tabs">{tabs}</div><div class="dishes">{cards}</div>
+<button class="cartfab" hidden><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.5 11h10L20 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><b class="cnt">0</b><span class="tot">0</span> {t(unit)}</button>
+<div class="drawer" hidden><div class="dwbox"><button class="dwx" aria-label="x">×</button><h3>{t(e["cart"])}</h3><ul class="cartlist" {ds(e["empty"])}></ul><div class="dwtot"><span>Σ</span><b><span class="tot">0</span> {t(unit)}</b></div><button class="dbtn order">{t(e["order"])}</button><p class="ok" hidden>{t(e["done"])}</p></div></div>'''
+    elif k == "booking":
+        staff = "".join(f'<div class="stf"><span class="av">{a}</span><b>{t(n)}</b><small>{t(r)}</small></div>' for a, n, r in e["staff"])
+        svc = "".join(f'<button class="chip" {ds(n)}>{t(n)}</button>' for n, p in x["items"])
+        gal = ""
+        if e.get("gallery"):
+            gal = f'<h2 class="gt">{t(e["gallery_t"])}</h2><div class="gal">' + "".join(f'<img src="{U(p, 500, 500)}" alt="" loading="lazy">' for p in e["gallery"]) + "</div>"
+        st = e["steps"]
+        body = f'''<h3 class="stt">{t(e["staff_t"])}</h3><div class="staff">{staff}</div>
+<div class="bk"><ol class="bksteps">{"".join(f"<li>{t(s)}</li>" for s in st)}</ol>
+<div class="bkp" data-step="0"><div class="chips">{svc}</div></div>
+<div class="bkp" data-step="1" hidden><div class="chips days"></div></div>
+<div class="bkp" data-step="2" hidden><div class="slots" {ds(e["busy"])}></div></div>
+<form class="bkp" data-step="3" hidden onsubmit="event.preventDefault();this.hidden=true;this.parentNode.querySelector('.ok').hidden=false"><p class="bksum"></p><input required placeholder="Ism / Имя"><input required type="tel" placeholder="+998"><button class="dbtn">{t(e["btn"])}</button></form>
+<p class="ok" hidden>✓ {t(e["done"])}</p></div>{gal}'''
+    elif k == "calc":
+        types = "".join(f'<label class="rad"><input type="radio" name="rt" value="{p}" data-k="{kk}" {"checked" if i == 0 else ""}><span>{t(n)}<small>{format(p, ",").replace(",", " ")} {t(unit)}/m²</small></span></label>' for i, (n, p, kk) in enumerate(e["types"]))
+        ex = "".join(f'<label class="chk"><input type="checkbox" value="{p}"><span>{t(n)} +{format(p, ",").replace(",", " ")}/m²</span></label>' for n, p in e["extras"])
+        body = f'''<div class="calc"><div class="cin"><label class="rng">{t(e["area"])}: <b class="av2">60</b> m²<input type="range" min="20" max="250" value="60" step="5"></label>
+<h3>{t(e["type_t"])}</h3><div class="rads">{types}</div><h3>{t(e["extras_t"])}</h3><div class="chks">{ex}</div></div>
+<div class="cout"><small>{t(e["total"])}</small><b class="ctot">0</b><span>{t(unit)}</span><div class="cdays"><small>{t(e["days"])}:</small> <b class="cd2">0</b> {t(e["dayw"])}</div>
+<form onsubmit="event.preventDefault();this.hidden=true;this.nextElementSibling.hidden=false"><input required type="tel" placeholder="+998"><button class="dbtn">{t(e["btn"])}</button></form><p class="ok" hidden>✓ {t(e["done"])}</p></div></div>'''
+    else:
+        cats = "".join(f'<button class="tab{" on" if i == 0 else ""}" data-cat="{i}">{t(c)}</button>' for i, c in enumerate(e["cats"]))
+        prods = "".join(f'''<article class="prod" data-cat="{c}" data-price="{pr}" {ds(nm)}><div class="pimg"><img src="{U(ph, 600, 750)}" alt="" loading="lazy"></div><h3>{t(nm)}</h3><b>{format(pr, ",").replace(",", " ")} {t(unit)}</b><div class="sz">{"".join(f'<button class="{"on" if s == "M" else ""}">{s}</button>' for s in e["sizes"])}</div><button class="dbtn add">{t(e["add"])}</button></article>''' for c, nm, pr, ph in e["products"])
+        body = f'''<div class="tabs">{cats}</div><div class="prods">{prods}</div>
+<button class="cartfab" hidden><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.5 11h10L20 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><b class="cnt">0</b><span class="tot">0</span> {t(unit)}</button>
+<div class="drawer" hidden><div class="dwbox"><button class="dwx" aria-label="x">×</button><h3>{t(e["cart"])}</h3><div class="freebar" data-lim="500000" {ds(e["free"])} data-okuz="{E(e["freeok"]["uz"])}" data-okru="{E(e["freeok"]["ru"])}"><span></span><i><em></em></i></div><ul class="cartlist" {ds(e["empty"])}></ul><div class="dwtot"><span>Σ</span><b><span class="tot">0</span> {t(unit)}</b></div><div class="pays"><button class="dbtn order pay1">Payme</button><button class="dbtn order pay2">Click</button></div><p class="ok" hidden>{t(e["done"])}</p></div></div>'''
+    return f'<section class="dx dx-{k}" id="feature">{head}{body}</section>'
+
 def build_demo(d):
     x = D[d["slug"]]
     cur = f"demo/{d['slug']}/"
@@ -389,13 +431,15 @@ def build_demo(d):
 <div class="rib"><span>{t(ribbon)}</span><a href="{tg_url}">{t(want)}</a><a class="rb" href="{back}">← MIJOZ BOR</a></div>
 <header class="dh"><b class="dl">{E(x["brand"])}</b><nav><a href="#list">{t(x["list_t"])}</a><a href="#book">{t(x["form_t"])}</a></nav>
 <div class="lsw"><button data-l="uz">UZ</button><button data-l="ru">RU</button></div></header>
-<section class="dhero"><div class="dtxt"><h1>{t(x["hero"])}</h1><p>{t(x["sub"])}</p><div class="db"><a class="dbtn" href="#book">{t(x["cta"])}</a><a class="dbtn o" href="#list">{t(x["cta2"])}</a></div></div>
+<section class="dhero"><div class="dtxt"><h1>{t(x["hero"])}</h1><p>{t(x["sub"])}</p><div class="db"><a class="dbtn" href="#book">{t(x["cta"])}</a><a class="dbtn o" href="#feature">{t(x["cta2"])}</a></div></div>
 <div class="collage">{slides}<span class="dots"><i></i><i></i><i></i></span></div></section>
 <section class="dfeats">{feats}</section>
+{demo_extra(d["slug"], x, t, cur)}
 <section class="dlist" id="list"><h2>{t(x["list_t"])}</h2><ul>{items}</ul></section>
 <section class="dbook" id="book"><div><h2>{t(x["form_t"])}</h2><p>{t(x["addr"])}</p></div><form onsubmit="event.preventDefault();this.querySelector('.ok').hidden=false">{fields}<button class="dbtn" type="submit">{t(x["cta"])}</button><p class="ok" hidden>✓</p></form></section>
 <footer class="dfoot">© 2026 {E(x["brand"])} · <a href="{back}">made by MIJOZ BOR</a></footer>
 <script>{{const h=document.documentElement;let l='uz';try{{l=localStorage.getItem('dl')||'uz'}}catch(e){{}}const set=v=>{{h.className='L-'+v;h.lang=v;document.querySelectorAll('.lsw button').forEach(b=>b.classList.toggle('on',b.dataset.l===v));try{{localStorage.setItem('dl',v)}}catch(e){{}}}};set(l);document.querySelectorAll('.lsw button').forEach(b=>b.onclick=()=>set(b.dataset.l))}}</script>
+<script src="{rel(cur, 'demo.js')}?v={VER}" defer></script>
 </body></html>'''
     write(cur, page)
 
@@ -441,7 +485,7 @@ def main():
     for d in DEMOS: build_demo(d)
     sitemap()
     here = os.path.dirname(os.path.abspath(__file__))
-    for f in ("style.css", "main.js", "demo.css", "favicon.svg", "logo-mark.svg", ".htaccess"):
+    for f in ("style.css", "main.js", "demo.css", "demo.js", "favicon.svg", "logo-mark.svg", ".htaccess"):
         src = os.path.join(here, "static", f)
         if os.path.exists(src): shutil.copy(src, os.path.join(OUT, f))
     imgs = os.path.join(here, "img")

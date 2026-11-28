@@ -41,36 +41,49 @@
     if (sel) sel.selectedIndex = 5;
   }));
 
-  // заявка → обработчик (бот шлёт в Telegram); если не дошла — открываем Telegram с готовым текстом
-  document.querySelectorAll('.form').forEach(f => f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const btn = f.querySelector('button'), ok = f.querySelector('.ok');
-    const n = f.n.value.trim(), p = f.p.value.trim(), w = pick || f.w.value;
-    btn.disabled = true;
-    let sent = false;
-    const body = JSON.stringify({ n, p, w, hp: f.hp.value, lang: f.dataset.lang, page: location.pathname });
-    for (const api of f.dataset.api.split('|')) {
-      try {
-        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 9000);
-        const r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ctl.signal });
-        clearTimeout(tm);
-        sent = r.ok && (await r.json()).ok;
-      } catch (_) {}
-      if (sent) break;
-    }
-    ok.hidden = false; ok.textContent = '';
-    if (sent) {
-      ok.textContent = '✓ ' + f.dataset.ok;
-      f.reset(); pick = '';
-      try { localStorage.setItem('lead_sent', '1'); } catch (_) {}
-      try { if (typeof gtag === 'function') gtag('event', 'generate_lead'); } catch (_) {}
-    } else {
-      const url = `https://t.me/${f.dataset.tg}?text=${encodeURIComponent(`${n}\n${p}\n${w}`)}`;
-      const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Telegram →';
-      ok.append(a); a.click();
-    }
-    btn.disabled = false;
-  }));
+  // заявка → бот в Telegram (Google, затем Cloudflare). «Прогреваем» Google заранее, чтобы первая отправка была быстрой
+  const forms = document.querySelectorAll('.form[data-api]');
+  let warmed = false;
+  const warm = () => { if (warmed || !forms.length) return; warmed = true; const g = forms[0].dataset.api.split('|')[0]; fetch(g, { method: 'GET', mode: 'no-cors' }).catch(() => {}); };
+  setTimeout(warm, 2500);
+  forms.forEach(f => {
+    f.addEventListener('focusin', warm);
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = f.querySelector('button[type=submit]'), ok = f.querySelector('.ok'), label = btn.textContent;
+      const n = f.n.value.trim(), p = f.p.value.trim(), w = (f.w && f.w.type === 'hidden') ? f.w.value : (pick || (f.w ? f.w.value : ''));
+      btn.disabled = true; btn.textContent = f.dataset.sending || '…';
+      ok.hidden = true;
+      const body = JSON.stringify({ n, p, w, hp: f.hp.value, lang: f.dataset.lang, page: location.pathname });
+      let sent = false;
+      for (const api of f.dataset.api.split('|')) {
+        for (let attempt = 0; attempt < 2 && !sent; attempt++) {
+          try {
+            const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
+            const r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ctl.signal });
+            clearTimeout(tm);
+            sent = r.ok && (await r.json()).ok;
+          } catch (_) {}
+        }
+        if (sent) break;
+      }
+      btn.disabled = false; btn.textContent = label;
+      ok.hidden = false; ok.textContent = '';
+      if (sent) {
+        ok.textContent = '✓ ' + f.dataset.ok;
+        f.reset(); pick = '';
+        try { localStorage.setItem('lead_sent', '1'); } catch (_) {}
+        try { if (typeof gtag === 'function') gtag('event', 'generate_lead'); } catch (_) {}
+      } else {
+        const a = document.createElement('a'); a.href = `https://t.me/${f.dataset.tg}?text=${encodeURIComponent(`${n}\n${p}\n${w}`)}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Telegram';
+        const t = document.createElement('a'); t.href = 'tel:' + f.dataset.phraw; t.textContent = f.dataset.phone;
+        ok.append(f.dataset.fail + ' ', a, ' · ', t);
+      }
+    });
+  });
+
+  // карточки «Знакомо?» переворачиваются по нажатию на телефоне
+  document.querySelectorAll('.pain').forEach(c => c.addEventListener('click', e => { if (!e.target.closest('a')) c.classList.toggle('flip'); }));
 
   // ===== появление блоков при прокрутке =====
   const auto = '.pain,.card,.how li,.why,.steps li,.demo,.stats div,.faq details,.ptab tr,.cmp tbody tr,.band h2,.band .sub,.pcard,.ticks li,.chips span';

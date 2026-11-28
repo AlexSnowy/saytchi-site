@@ -400,3 +400,34 @@ h1 em{background:linear-gradient(90deg,var(--tq),#7ef0e1,var(--tq));background-s
  .marq{padding:12px 0}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.promo,.promo:after,.mtrack,.hero:before,.hero:after{animation:none}}
+
+/* ===== правки 2 ===== */
+.langs{align-items:center;gap:2px;padding:4px;line-height:1}
+.langs a{display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:42px;padding:0 10px;line-height:1}
+/* лента: жёлтая с чёрными полосами */
+.marq{background:#ffd60a;color:#0c1433;border:0;padding:0;transform:rotate(-1.6deg) scale(1.04);box-shadow:0 18px 40px -20px #0008}
+.marq:before,.marq:after{content:"";display:block;height:12px;background:repeating-linear-gradient(-45deg,#0c1433 0 14px,#ffd60a 14px 28px)}
+.mtrack{display:flex;width:max-content;gap:0;animation:mq 40s linear infinite;padding:14px 0;font:800 clamp(18px,2.4vw,28px) var(--hf);text-transform:uppercase;letter-spacing:.02em}
+.mg{display:flex;gap:28px;padding-right:28px;flex:none}
+.mtrack i{color:#0c1433;font-size:.8em}
+.marq:hover .mtrack{animation-play-state:paused}
+/* цена в карточке готового сайта */
+.dp b{font-size:15px!important;letter-spacing:-.01em}
+.dbody p b{color:var(--ink)}
+/* «Знакомо?» — перевёртыши */
+.pains{background:radial-gradient(700px 400px at 10% 10%,#ff4b3a22,transparent 60%),radial-gradient(700px 400px at 90% 90%,#18c3b022,transparent 60%),var(--bg2)}
+.pain{perspective:1200px;background:none;border:0;padding:0;min-height:280px;cursor:pointer;outline:none}
+.pin{position:relative;height:100%;min-height:280px;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.pain:hover .pin,.pain:focus .pin,.pain.flip .pin{transform:rotateY(180deg)}
+@media (hover:none){.pain:hover .pin{transform:none}.pain.flip .pin{transform:rotateY(180deg)}}
+.pf,.pb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.pf{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);box-shadow:0 30px 60px -40px #0c143366}
+.pf h3{font:700 clamp(19px,1.6vw,22px)/1.2 var(--hf);margin:18px 0 auto}
+.pico{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:#ff4b3a1f;color:var(--red);animation:floaty 4s ease-in-out infinite}
+.pico .ic{width:34px;height:34px;margin:0}
+.pflip{margin-top:18px;font-weight:800;color:var(--red);font-size:14px}
+.pb{transform:rotateY(180deg);background:linear-gradient(150deg,#18c3b0,#0e8f80);color:#fff}
+.pb .pico{background:#ffffff26;color:#fff;width:52px;height:52px;animation:none}
+.pb p{margin:16px 0 auto;font-size:16px;font-weight:600;line-height:1.5}
+.pb a{color:#fff;font-weight:800;margin-top:14px}
+.pains .grid4 .pain:nth-child(2) .pico{animation-delay:-1s}.pains .grid4 .pain:nth-child(3) .pico{animation-delay:-2s}.pains .grid4 .pain:nth-child(4) .pico{animation-delay:-3s}
