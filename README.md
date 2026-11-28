@@ -1,4 +1,5 @@
 # SAYTCHI
 
-Статический сайт (uz — главная, /ru/, /en/). Исходники: `_source/`. Сборка: `cd _source && python3 build.py`.
-Заявки: `_source/worker/` — Cloudflare Worker, шлёт в Telegram-бот (секреты TG_TOKEN, CHAT_ID задаются в Cloudflare).
+Сайт (`public/`: uz — главная, /ru/, /en/) + приём заявок `/api/lead` → Telegram-бот (`worker.js`).
+Деплой: Cloudflare Workers Builds из этого репозитория. Секрет `TG_TOKEN` задаётся в Cloudflare → Settings → Variables.
+Исходники и тексты: `_source/` (сборка: `cd _source && python3 build.py`, результат скопировать в `public/`).
