@@ -329,6 +329,8 @@ def build_demo(d):
     def t(o): return f'<span lang="uz">{E(o["uz"])}</span><span lang="ru">{E(o["ru"])}</span>'
     feats = "".join(f'<div class="df"><b>{t(a)}</b><span>{t(b)}</span></div>' for a, b in x["feats"])
     items = "".join(f'<li><span>{t(n)}</span><i></i><b>{E(p)} {t(x["unit"])}</b></li>' for n, p in x["items"])
+    base = d["img"].rsplit(".", 1)[0]
+    slides = "".join(f'<img class="s s{i}" src="{rel(cur, "img/" + n)}" alt="" {"" if i == 1 else 'loading="lazy"'} onerror="this.remove()">' for i, n in enumerate([d["img"], base + "-2.jpg", base + "-3.jpg"], 1))
     fields = "".join(f'<label>{t(f)}<input></label>' for f in x["f"])
     back = rel(cur, page_path("uz"))
     ribbon = {"uz": nu(f"Bu — namuna sayt. Uni o'zingizga 50% chegirma bilan oling: {fmt(d['new'],'uz')}"), "ru": f"Это демо-сайт. Заберите его себе со скидкой 50%: {_fmt0(d['new'],'ru')}"}
@@ -345,8 +347,8 @@ def build_demo(d):
 <div class="rib"><span>{t(ribbon)}</span><a href="{tg_url}">{t(want)}</a><a class="rb" href="{back}">← SAYTCHI</a></div>
 <header class="dh"><b class="dl">{E(x["brand"])}</b><nav><a href="#list">{t(x["list_t"])}</a><a href="#book">{t(x["form_t"])}</a></nav>
 <div class="lsw"><button data-l="uz">UZ</button><button data-l="ru">RU</button></div></header>
-<section class="dhero"><div class="dimg"><img src="{rel(cur, 'img/' + d['img'])}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
-<div class="dtxt"><h1>{t(x["hero"])}</h1><p>{t(x["sub"])}</p><div class="db"><a class="dbtn" href="#book">{t(x["cta"])}</a><a class="dbtn o" href="#list">{t(x["cta2"])}</a></div></div></section>
+<section class="dhero"><div class="dtxt"><h1>{t(x["hero"])}</h1><p>{t(x["sub"])}</p><div class="db"><a class="dbtn" href="#book">{t(x["cta"])}</a><a class="dbtn o" href="#list">{t(x["cta2"])}</a></div></div>
+<div class="collage">{slides}<span class="dots"><i></i><i></i><i></i></span></div></section>
 <section class="dfeats">{feats}</section>
 <section class="dlist" id="list"><h2>{t(x["list_t"])}</h2><ul>{items}</ul></section>
 <section class="dbook" id="book"><div><h2>{t(x["form_t"])}</h2><p>{t(x["addr"])}</p></div><form onsubmit="event.preventDefault();this.querySelector('.ok').hidden=false">{fields}<button class="dbtn" type="submit">{t(x["cta"])}</button><p class="ok" hidden>✓</p></form></section>

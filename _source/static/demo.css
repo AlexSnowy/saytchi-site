@@ -14,14 +14,19 @@ a{color:inherit}
 .dh nav{display:flex;gap:18px;margin-left:auto}.dh nav a{text-decoration:none;font-weight:600;opacity:.85}
 .lsw{display:flex;gap:4px}.lsw button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:99px;min-width:44px;min-height:36px;font-weight:800;cursor:pointer}
 .lsw button.on{background:var(--c2);color:var(--c1);border-color:var(--c2)}
-.dhero{position:relative;min-height:min(80vh,720px);display:grid;align-items:end;background:var(--c1);color:#fff;overflow:hidden}
-.dimg{position:absolute;inset:0}
-.dimg img{width:100%;height:100%;object-fit:cover}
-.dimg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--c1) 2%,color-mix(in srgb,var(--c1) 55%,transparent) 45%,transparent)}
-.dimg.noimg{background:radial-gradient(900px 600px at 80% 10%,var(--c2),transparent 60%),var(--c1)}
-.dtxt{position:relative;padding:clamp(28px,6vw,80px) max(5vw,16px);max-width:900px}
-.dtxt p{font-size:clamp(17px,1.6vw,20px);opacity:.9;max-width:620px}
-.db{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.dhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;background:var(--c1);color:#fff;padding:clamp(32px,5vw,72px) max(5vw,16px);overflow:hidden}
+.dtxt p{font-size:clamp(17px,1.5vw,20px);opacity:.88;max-width:560px}
+.db{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.collage{position:relative;aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:var(--c2);box-shadow:0 40px 80px -30px #000a,0 0 0 1px #ffffff1f}
+.collage .s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 18s infinite}
+.collage .s1{animation-delay:-1s}.collage .s2{animation-delay:5s}.collage .s3{animation-delay:11s}
+.collage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#0006)}
+.dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.dots i{width:28px;height:4px;border-radius:4px;background:#ffffff55;overflow:hidden;position:relative}
+.dots i:after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;animation:bar 18s infinite linear}
+.dots i:nth-child(1):after{animation-delay:-1s}.dots i:nth-child(2):after{animation-delay:5s}.dots i:nth-child(3):after{animation-delay:11s}
+@keyframes fade{0%{opacity:0;transform:scale(1.08)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes bar{0%{transform:scaleX(0)}33%{transform:scaleX(1)}34%,100%{transform:scaleX(0)}}
 .dbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:99px;background:var(--c2);color:var(--c1);font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:var(--bf)}
 .dbtn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .dfeats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--c2)}
@@ -46,5 +51,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .d-magazin .dlist li{flex-direction:column;align-items:flex-start;background:#fff;border-radius:16px;padding:18px}
 .d-magazin .dlist li i{display:none}
 .d-stomatologiya .dbtn{border-radius:14px}
+@media (max-width:860px){.dhero{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.dfeats,.dlist ul,.dbook,.d-magazin .dlist ul{grid-template-columns:minmax(0,1fr)}.dh nav{display:none}.lsw{margin-left:auto}.rib{font-size:13px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.collage .s{animation:none}.collage .s1{opacity:1}.dots{display:none}}
