@@ -392,9 +392,10 @@ def demo_extra(slug, x, t, cur):
 <form class="bkp" data-step="3" hidden onsubmit="event.preventDefault();this.hidden=true;this.parentNode.querySelector('.ok').hidden=false"><p class="bksum"></p><input required placeholder="Ism / Имя"><input required type="tel" placeholder="+998"><button class="dbtn">{t(e["btn"])}</button></form>
 <p class="ok" hidden>✓ {t(e["done"])}</p></div>{gal}'''
     elif k == "calc":
+        unit = {"uz": "söm", "ru": "сум"}
         types = "".join(f'<label class="rad"><input type="radio" name="rt" value="{p}" data-k="{kk}" {"checked" if i == 0 else ""}><span>{t(n)}<small>{format(p, ",").replace(",", " ")} {t(unit)}/m²</small></span></label>' for i, (n, p, kk) in enumerate(e["types"]))
         ex = "".join(f'<label class="chk"><input type="checkbox" value="{p}"><span>{t(n)} +{format(p, ",").replace(",", " ")}/m²</span></label>' for n, p in e["extras"])
-        body = f'''<div class="calc"><div class="cin"><label class="rng">{t(e["area"])}: <b class="av2">60</b> m²<input type="range" min="20" max="250" value="60" step="5"></label>
+        body = f'''<div class="calc"><div class="cin"><label class="rng"><span>{t(e["area"])}: <b class="av2">60</b> m²</span><input type="range" min="20" max="250" value="60" step="5"></label>
 <h3>{t(e["type_t"])}</h3><div class="rads">{types}</div><h3>{t(e["extras_t"])}</h3><div class="chks">{ex}</div></div>
 <div class="cout"><small>{t(e["total"])}</small><b class="ctot">0</b><span>{t(unit)}</span><div class="cdays"><small>{t(e["days"])}:</small> <b class="cd2">0</b> {t(e["dayw"])}</div>
 <form onsubmit="event.preventDefault();this.hidden=true;this.nextElementSibling.hidden=false"><input required type="tel" placeholder="+998"><button class="dbtn">{t(e["btn"])}</button></form><p class="ok" hidden>✓ {t(e["done"])}</p></div></div>'''

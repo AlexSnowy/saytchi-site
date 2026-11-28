@@ -140,3 +140,5 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .sz button.on{background:var(--c1);color:#fff;border-color:var(--c1)}
 .prod .add{background:var(--c1);color:#fff;justify-self:stretch;border-radius:12px}
 @media (max-width:760px){.calc{grid-template-columns:1fr}.cout{position:static}.gal{grid-template-columns:repeat(2,1fr)}.bksteps li{font-size:12px;padding:8px 4px}}
+.rad span,.chk span{flex:1}.rad small{display:block;font-size:13px}.rng span{font-size:18px}
+.cout b+span{font-weight:700}
