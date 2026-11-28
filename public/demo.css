@@ -291,3 +291,4 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media (max-width:520px){.cdw span{min-width:0;flex:1;padding:8px 4px}.cdw b{font-size:24px}.dfab span{display:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
 .ba-warm img{object-position:100% 35%}
+@media (max-width:760px){.dh{position:relative;top:auto}.rib{font-size:12px;padding:6px 10px}.dfab{padding:14px 16px}}
