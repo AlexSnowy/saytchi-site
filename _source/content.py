@@ -487,3 +487,6 @@ DEMOS = [
    kind={"ru": "Интернет-магазин", "uz": "Internet-do'kon", "en": "Online store"},
    feat={"ru": "Каталог, корзина, Payme/Click, заказы в Telegram", "uz": "Katalog, savat, Payme/Click, buyurtmalar Telegramga", "en": "Catalog, cart, Payme/Click, orders to Telegram"}),
 ]
+
+# Фото демо-сайтов: Unsplash (бесплатная лицензия, без водяных знаков), подгружаются с CDN Unsplash
+PHOTOS = {'restoran': ['photo-1671048116858-e8ef69175b2d', 'photo-1595007163136-82fb6da20c05', 'photo-1661758415432-36ec77ff9b8c'], 'stomatologiya': ['photo-1629909613654-28e377c37b09', 'photo-1777331903190-341a3dd0441b', 'photo-1677026010083-78ec7f1b84ed'], 'salon': ['photo-1789098175597-e633516c3df8', 'photo-1626383137804-ff908d2753a2', 'photo-1746723378067-83a345ff3160'], 'remont': ['photo-1658218635253-64728f6234be', 'photo-1680416124510-5eae1beca412', 'photo-1689043528099-2ba014dd7c64'], 'magazin': ['photo-1445205170230-053b83016050', 'photo-1567401893414-76b7b1e5a7a5', 'photo-1546213290-e1b492ab3eee']}

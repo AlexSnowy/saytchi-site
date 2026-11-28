@@ -222,13 +222,18 @@ def price_table(lang):
     head_ = {"uz": nu("Xizmat|Narx"), "ru": "Услуга|Цена", "en": "Service|Price"}[lang].split("|")
     return f'<table class="ptab"><thead><tr><th>{E(head_[0])}</th><th class="num">{E(head_[1])}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
 
+def U(pid, w, h=None):
+    return f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w={w}" + (f"&h={h}" if h else "") + "&q=80"
+def SRCSET(pid):
+    return ", ".join(f"{U(pid, w)} {w}w" for w in (640, 960, 1400, 2000))
+
 def demo_cards(lang, cur):
     u = UI[lang]
     out = []
     for d in DEMOS:
         href = rel(cur, f"demo/{d['slug']}/")
         out.append(f'''<article class="demo" style="--c1:{d['c1']};--c2:{d['c2']};--c3:{d['c3']}">
-<a class="shot" href="{href}"><span class="mini"><i></i><i></i><i></i></span><span class="sk"><b></b><i></i><i></i><em></em></span><img src="{rel(cur, 'img/' + d['img'])}" alt="{E(d['name'][lang])}" loading="lazy" onerror="this.remove()"><span class="shotname">{E(D[d['slug']]['brand'])}</span><span class="off">−50%</span></a>
+<a class="shot" href="{href}"><span class="mini"><i></i><i></i><i></i></span><span class="sk"><b></b><i></i><i></i><em></em></span><img src="{U(PHOTOS[d['slug']][0], 600, 450)}" srcset="{U(PHOTOS[d['slug']][0], 600, 450)} 1x, {U(PHOTOS[d['slug']][0], 1200, 900)} 2x" alt="{E(d['name'][lang])}" loading="lazy" onerror="this.remove()"><span class="shotname">{E(D[d['slug']]['brand'])}</span><span class="off">−50%</span></a>
 <div class="dbody"><small>{E(d['kind'][lang])}</small><h3>{E(d['name'][lang])}</h3><p>{E(d['feat'][lang])}</p>
 <div class="dp"><s>{E(fmt(d['old'], lang))}</s><b>{E(fmt(d['new'], lang))}</b></div>
 <div class="dact"><a class="btn sm ghost" href="{href}">{E(u['look'])}</a><a class="btn sm" href="#lead" data-pick="{E(u['f_opts'][5])} — {E(d['name'][lang])}">{E(u['buy'])}</a></div></div></article>''')
@@ -329,8 +334,7 @@ def build_demo(d):
     def t(o): return f'<span lang="uz">{E(o["uz"])}</span><span lang="ru">{E(o["ru"])}</span>'
     feats = "".join(f'<div class="df"><b>{t(a)}</b><span>{t(b)}</span></div>' for a, b in x["feats"])
     items = "".join(f'<li><span>{t(n)}</span><i></i><b>{E(p)} {t(x["unit"])}</b></li>' for n, p in x["items"])
-    base = d["img"].rsplit(".", 1)[0]
-    slides = "".join(f'<img class="s s{i}" src="{rel(cur, "img/" + n)}" alt="" {"" if i == 1 else 'loading="lazy"'} onerror="this.remove()">' for i, n in enumerate([d["img"], base + "-2.jpg", base + "-3.jpg"], 1))
+    slides = "".join(f'<img class="s s{i}" src="{U(pid, 1400)}" srcset="{SRCSET(pid)}" sizes="(max-width:860px) 100vw, 55vw" alt="" onerror="this.remove()">' for i, pid in enumerate(PHOTOS[d["slug"]], 1))
     fields = "".join(f'<label>{t(f)}<input></label>' for f in x["f"])
     back = rel(cur, page_path("uz"))
     ribbon = {"uz": nu(f"Bu — namuna sayt. Uni o'zingizga 50% chegirma bilan oling: {fmt(d['new'],'uz')}"), "ru": f"Это демо-сайт. Заберите его себе со скидкой 50%: {_fmt0(d['new'],'ru')}"}
