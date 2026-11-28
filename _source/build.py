@@ -54,6 +54,8 @@ def fmt(n, lang):
 import content as _c; _c.fmt = fmt
 
 E = html.escape
+import time
+VER = str(int(time.time()))
 
 # ---------- пути ----------
 def page_path(lang, slug=""):
@@ -117,7 +119,7 @@ def head(lang, slug, title, desc, cur, schema):
 <meta name="geo.region" content="UZ-TO"><meta name="geo.placename" content="Tashkent">
 <link rel="icon" href="{rel(cur, 'favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="{rel(cur, 'img/apple-touch-icon.png')}">
 {FONTS}
-<link rel="stylesheet" href="{rel(cur, 'style.css')}">
+<link rel="stylesheet" href="{rel(cur, 'style.css')}?v={VER}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>'''
 
@@ -166,7 +168,7 @@ def footer(lang, cur):
 <div class="fl"><b>Telegram</b><a href="https://t.me/{TG}">@{TG}</a><a href="tel:{CONFIG["phone_raw"]}">{CONFIG["phone"]}</a><a href="mailto:{CONFIG["email"]}">{CONFIG["email"]}</a></div>
 </div><div class="wrap copy">© 2026 {CONFIG["brand"]}. {E(u["rights"])}</div></footer>
 <a class="fab" href="https://t.me/{TG}" aria-label="Telegram">{icon("tg")}</a>
-<script src="{rel(cur, 'main.js')}" defer></script></body></html>'''
+<script src="{rel(cur, 'main.js')}?v={VER}" defer></script></body></html>'''
 
 def org_schema(lang):
     return {
@@ -345,7 +347,7 @@ def build_demo(d):
 <title>{E(x["brand"])} — demo | SAYTCHI</title><meta name="robots" content="noindex,follow">
 <link rel="icon" href="{rel(cur, 'favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="{rel(cur, 'img/apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{fonts}
-<link rel="stylesheet" href="{rel(cur, 'demo.css')}">
+<link rel="stylesheet" href="{rel(cur, 'demo.css')}?v={VER}">
 <style>:root{{--c1:{d['c1']};--c2:{d['c2']};--c3:{d['c3']};--hf:"{hf}",Georgia,serif;--bf:"{bf}",system-ui,sans-serif}}</style></head>
 <body class="d-{d['slug']}">
 <div class="rib"><span>{t(ribbon)}</span><a href="{tg_url}">{t(want)}</a><a class="rb" href="{back}">← SAYTCHI</a></div>
