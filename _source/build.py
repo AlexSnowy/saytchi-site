@@ -195,7 +195,7 @@ def hero_art(lang):
 <svg class="tile" viewBox="0 0 200 200"><defs><pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 2l6 17 17 6-17 6-6 17-6-17-17-6 17-6z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="25" r="4" fill="currentColor"/></pattern></defs><rect width="200" height="200" fill="url(#g)"/></svg>
 <div class="win"><div class="bar"><i></i><i></i><i></i><span>google.com</span></div>
 <div class="search"><svg viewBox="0 0 24 24" width="18"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2"/></svg><span class="typed" data-t="{E(q)}"></span></div>
-<div class="res first"><b>{E(top)}</b><em>saytchi.uz › …</em><div class="ln"></div><div class="ln s"></div><span class="star">★★★★★</span></div>
+<div class="res first"><b>{E(top)}</b><em>mijozbor.uz › …</em><div class="ln"></div><div class="ln s"></div><span class="star">★★★★★</span></div>
 <div class="res"><div class="ln t"></div><div class="ln"></div><div class="ln s"></div></div>
 <div class="res"><div class="ln t"></div><div class="ln s"></div></div></div>
 <div class="phone"><div class="notch"></div><div class="msg">{icon("tg")}<div><b>{E(req)}</b><span>+998 9• ••• •• ••</span></div></div><div class="graph"><i style="height:30%"></i><i style="height:45%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:78%"></i><i style="height:96%"></i></div></div>

@@ -6,7 +6,7 @@ CONFIG = {
     "telegram": "THEPLAN_UZ",          # без @
     "phone": "+998 91 006-00-16",
     "phone_raw": "+998910060016",
-    "email": "hello@saytchi.uz",
+    "email": "hello@mijozbor.uz",
     "promo_end": "2027-01-01T00:00:00+05:00",
     "lead_api": "https://saytchi.zemlitlena.workers.dev/api/lead",
 }
