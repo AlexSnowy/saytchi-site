@@ -46,8 +46,7 @@ p{margin:0 0 1em}
 /* шапка */
 .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topin{display:flex;align-items:center;gap:20px;min-height:70px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px var(--hf);letter-spacing:.02em}
-.logo b{color:var(--red)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 21px "Montserrat",var(--bf);letter-spacing:.14em;color:var(--ink)}
 .nav{display:flex;gap:22px;margin-left:auto}
 .nav a{text-decoration:none;font-weight:700;color:var(--mut);white-space:nowrap}.nav a:hover{color:var(--ink)}
 .langs{display:flex;background:var(--bg2);border-radius:99px;padding:4px}
@@ -93,7 +92,8 @@ p{margin:0 0 1em}
 .graph{flex:1;display:flex;align-items:flex-end;gap:6%;padding:6px 6px 0}
 .graph i{flex:1;background:linear-gradient(var(--tq),#0e8f81);border-radius:6px 6px 2px 2px;animation:grow 1s both}
 .graph i:nth-child(n+4){background:linear-gradient(var(--sun),#e19a00)}
-.heroimg{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:28px;z-index:-1;opacity:.35}
+.heroimg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;border-radius:50%;z-index:0;-webkit-mask:radial-gradient(circle,#000 48%,transparent 70%);mask:radial-gradient(circle,#000 48%,transparent 70%)}
+.win,.phone{z-index:1}.art .tile{z-index:0}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 @keyframes grow{from{transform:scaleY(0);transform-origin:bottom}}
@@ -173,7 +173,7 @@ table{border-collapse:collapse;width:100%}
 .cmp th,.cmp td{padding:16px 14px;border-bottom:1px solid var(--line);text-align:left}
 .cmp th{font-size:14px;color:var(--mut)}
 .cmp td:first-child{font-weight:800}
-.cmp .us{background:#1336b514;font-weight:800;color:var(--blue)}
+.cmp .us{background:#1336b514;font-weight:800;color:light-dark(var(--blue),var(--tq))}
 .cmp th.us{background:var(--blue);color:#fff;border-radius:14px 14px 0 0}
 
 /* шаги */
@@ -264,3 +264,4 @@ details p{color:var(--mut);padding-right:30px}
 }
 @media (max-width:380px){.demos{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.foot .logo svg{--bg:#070d24}
