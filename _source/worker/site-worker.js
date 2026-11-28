@@ -1,11 +1,13 @@
 // SAYTCHI: сайт (статика) + приём заявок /api/lead → Telegram. Секрет TG_TOKEN, переменная CHAT_ID.
-const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 const clip = (s, n) => String(s || "").replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c])).slice(0, n);
 const send = (env, b) => fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
   method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b)
 }).then(r => r.json()).catch(() => ({ ok: false }));
 
 async function lead(req, env) {
+  if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   if (req.method !== "POST") return J({ ok: false }, 405);
   let d = {};
   try { d = await req.json(); } catch (_) { return J({ ok: false }, 400); }

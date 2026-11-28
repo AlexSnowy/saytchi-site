@@ -8,7 +8,7 @@ CONFIG = {
     "phone_raw": "+998910060016",
     "email": "hello@saytchi.uz",
     "promo_end": "2027-01-01T00:00:00+05:00",
-    "lead_api": "/api/lead",
+    "lead_api": "https://saytchi.zemlitlena.workers.dev/api/lead",
 }
 
 # Цены (сум). Ниже рынка Ташкента.
