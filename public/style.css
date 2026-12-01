@@ -565,3 +565,9 @@ h1 em{background:linear-gradient(90deg,var(--tq),#7ef0e1,var(--tq));background-s
 .foot .pop{font-size:13px;opacity:.75;line-height:1.9;padding:14px 0;border-top:1px solid #ffffff1a}.foot .pop a{color:inherit}
 @media (max-width:860px){.pgtop,.demoband{grid-template-columns:minmax(0,1fr)}}
 .footin{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important}.footin>div:first-child{grid-column:1/-1;max-width:520px}.fl a{display:block}
+/* шапка: пункты меню никогда не сжимаются и не наезжают */
+.topin{max-width:1440px}
+.nav{min-width:max-content!important;flex-shrink:0!important;gap:clamp(14px,1.4vw,24px)}
+.nav a{flex-shrink:0!important;min-width:max-content}
+.topin>.logo,.topin>a:first-child{flex-shrink:0}
+@media (max-width:1380px){.nav{min-width:0!important}}
