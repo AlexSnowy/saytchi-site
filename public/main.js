@@ -81,6 +81,7 @@
       ok.hidden = false; ok.textContent = '';
       if (sent) {
         ok.textContent = '✓ ' + f.dataset.ok;
+        try { window.ym && ym(114815831, 'reachGoal', 'lead'); window.gtag && gtag('event', 'generate_lead', { lang: f.dataset.lang }); } catch (_) {}
         f.reset(); pick = '';
         try { localStorage.setItem('lead_sent', '1'); } catch (_) {}
         try { if (typeof gtag === 'function') gtag('event', 'generate_lead'); } catch (_) {}
@@ -172,3 +173,8 @@
     if (matchMedia('(pointer:coarse)').matches) setTimeout(open, 40000);
   }
 }
+
+// цели: клики по Telegram и телефону
+document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return;
+  const g = a.href.startsWith('https://t.me') ? 'telegram' : a.href.startsWith('tel:') ? 'phone' : '';
+  if (g) try { window.ym && ym(114815831, 'reachGoal', g); window.gtag && gtag('event', 'contact_' + g); } catch (_) {} });
