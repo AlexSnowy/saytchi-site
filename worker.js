@@ -15,7 +15,8 @@ async function lead(req, env) {
   const n = clip(d.n, 80), p = clip(d.p, 40), w = clip(d.w, 200), pg = clip(d.page, 200), l = clip(d.lang, 5);
   if (p.replace(/\D/g, "").length < 7) return J({ ok: false, error: "phone" }, 400);
   const city = req.cf && req.cf.city ? `${req.cf.city}, ${req.cf.country}` : "";
-  const text = `🔥 <b>Новая заявка с сайта</b>\n\n👤 ${n || "—"}\n📞 <code>${p}</code>\n🛠 ${w || "—"}\n🌐 ${l.toUpperCase()} · ${pg}\n📍 ${city}`;
+  const geo = clip(d.geo, 120) || city, tz = clip(d.tz, 40), dv = clip(d.dev, 20);
+  const text = `🔥 <b>Новая заявка с сайта</b>\n\n👤 ${n || "—"}\n📞 <code>${p}</code>\n🛠 ${w || "—"}\n🗣 Язык: ${l.toUpperCase() || "—"}\n📍 ${geo || "—"}${tz ? " · 🕐 " + tz : ""}\n📱 ${dv || "—"}\n📄 ${pg}`;
   const tel = p.replace(/\D/g, "");
   let r = await send(env, { chat_id: env.CHAT_ID, text, parse_mode: "HTML",
     reply_markup: { inline_keyboard: [[{ text: "💬 Написать клиенту в Telegram", url: `https://t.me/+${tel}` }]] } });

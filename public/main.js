@@ -44,7 +44,15 @@
   // заявка → бот в Telegram (Google, затем Cloudflare). «Прогреваем» Google заранее, чтобы первая отправка была быстрой
   const forms = document.querySelectorAll('.form[data-api]');
   let warmed = false;
-  const warm = () => { if (warmed || !forms.length) return; warmed = true; const g = forms[0].dataset.api.split('|')[0]; fetch(g, { method: 'GET', mode: 'no-cors' }).catch(() => {}); };
+  // примерная локация по IP (город, страна) — только для заявки
+  let geoP = null;
+  const tmo = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(() => r(''), ms))]);
+  const geo = () => geoP || (geoP = fetch('https://ipwho.is/?fields=city,region,country').then(r => r.json())
+    .then(g => [g.city, g.region !== g.city ? g.region : '', g.country].filter(Boolean).join(', '))
+    .catch(() => fetch('https://get.geojs.io/v1/ip/geo.json').then(r => r.json()).then(g => [g.city, g.country].filter(Boolean).join(', ')))
+    .catch(() => ''));
+  const dev = () => { const u = navigator.userAgent; const os = /iPhone|iPad/.test(u) ? 'iOS' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Linux'; return (/Mobi|Android|iPhone/.test(u) ? '📱 ' : '💻 ') + os; };
+  const warm = () => { if (warmed || !forms.length) return; warmed = true; geo(); const g = forms[0].dataset.api.split('|')[0]; fetch(g, { method: 'GET', mode: 'no-cors' }).catch(() => {}); };
   setTimeout(warm, 2500);
   forms.forEach(f => {
     f.addEventListener('focusin', warm);
@@ -54,7 +62,9 @@
       const n = f.n.value.trim(), p = f.p.value.trim(), w = (f.w && f.w.type === 'hidden') ? f.w.value : (pick || (f.w ? f.w.value : ''));
       btn.disabled = true; btn.textContent = f.dataset.sending || '…';
       ok.hidden = true;
-      const body = JSON.stringify({ n, p, w, hp: f.hp.value, lang: f.dataset.lang, page: location.pathname });
+      let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+      const where = await tmo(geo(), 2500);
+      const body = JSON.stringify({ n, p, w, hp: f.hp.value, lang: (f.dataset.lang || document.documentElement.lang || '').slice(0, 2), page: location.host + location.pathname, geo: where, tz, dev: dev() });
       let sent = false;
       for (const api of f.dataset.api.split('|')) {
         for (let attempt = 0; attempt < 2 && !sent; attempt++) {
