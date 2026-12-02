@@ -10,6 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Self-host images as WebP
+        run: python3 tools/localize_images.py public
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
   deploy:
