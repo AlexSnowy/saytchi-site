@@ -603,3 +603,12 @@ html,body{overflow-x:clip}
 .case .casebody li{color:#1d2540}
 .case .casebody .btn.ghost{color:#0b1230!important;border:2px solid #0b1230!important;background:transparent!important}
 .case .casebody .btn.ghost:hover{background:#0b1230!important;color:#fff!important}
+.tlline{right:auto;width:calc(75% + 52px)}
+.tlflow{position:absolute;top:10px;left:calc(75% + 90px);right:0;height:180px;pointer-events:none;z-index:2}
+.tp{position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;opacity:0;animation:tpfly 4.5s var(--d) infinite cubic-bezier(.25,.6,.4,1)}
+.tp svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.tp.c0{background:var(--tq)}.tp.c1{background:var(--sun)}.tp.c2{background:var(--red)}
+.tp.n{background:#fff;color:var(--red);font:800 12px var(--hf);box-shadow:0 6px 16px -6px #0006}
+@keyframes tpfly{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(12deg)}}
+@media (max-width:860px){.tlline{width:6px}.tlflow{display:none}}
+@media (prefers-reduced-motion:reduce){.tp{animation:none;opacity:.9;transform:translate(var(--x),calc(var(--y)/2))}}
