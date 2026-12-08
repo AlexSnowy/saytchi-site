@@ -582,3 +582,18 @@ h1 em{background:linear-gradient(90deg,var(--tq),#7ef0e1,var(--tq));background-s
 .cd.big{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 @media (max-width:600px){.cd.big{font-size:clamp(20px,6.4vw,30px)!important;line-height:1.2}}
 html,body{overflow-x:clip}
+
+.cases .casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px;margin-top:28px}
+.case{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px -22px rgba(10,20,60,.35);border:1px solid rgba(10,20,60,.08);display:flex;flex-direction:column}
+.casepic{display:block;background:#eef1f7;position:relative}
+.casepic .cbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f4f6fb;border-bottom:1px solid rgba(10,20,60,.08)}
+.casepic .cbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.casepic .cbar i:nth-child(2){background:#febc2e}.casepic .cbar i:nth-child(3){background:#28c840}
+.casepic .cbar em{font-style:normal;font-size:12px;color:#5a6378;margin-left:10px;background:#fff;border-radius:8px;padding:3px 12px}
+.casepic img{display:block;width:100%;height:auto;transition:transform .5s}
+.case:hover .casepic img{transform:scale(1.03)}
+.casebody{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.casebody small{color:#ff5a3c;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.casebody h3{margin:0;font-size:24px}.casebody p{margin:0;color:#4a5368}
+.casebody ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:6px}.casebody li{display:flex;gap:8px;align-items:flex-start}
+.casebody li svg{flex:0 0 18px;width:18px;height:18px;color:#1fbf9f;margin-top:2px}
+.casebody .btn{align-self:flex-start;margin-top:auto}
