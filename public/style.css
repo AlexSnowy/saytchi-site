@@ -612,3 +612,6 @@ html,body{overflow-x:clip}
 @keyframes tpfly{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(12deg)}}
 @media (max-width:860px){.tlline{width:6px}.tlflow{display:none}}
 @media (prefers-reduced-motion:reduce){.tp{animation:none;opacity:.9;transform:translate(var(--x),calc(var(--y)/2))}}
+.guide.l{flex-direction:row-reverse;justify-content:flex-end}
+.guide.r{flex-direction:row;justify-content:flex-end}
+.guide.l svg{transform:none;margin-left:-6px}.guide.r svg{transform:scaleX(-1);margin-right:-6px}
