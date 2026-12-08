@@ -597,3 +597,9 @@ html,body{overflow-x:clip}
 .casebody ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:6px}.casebody li{display:flex;gap:8px;align-items:flex-start}
 .casebody li svg{flex:0 0 18px;width:18px;height:18px;color:#1fbf9f;margin-top:2px}
 .casebody .btn{align-self:flex-start;margin-top:auto}
+.case,.case .casebody{color:#1d2540}
+.case .casebody h3{color:#0b1230}
+.case .casebody p{color:#4a5368}
+.case .casebody li{color:#1d2540}
+.case .casebody .btn.ghost{color:#0b1230!important;border:2px solid #0b1230!important;background:transparent!important}
+.case .casebody .btn.ghost:hover{background:#0b1230!important;color:#fff!important}
