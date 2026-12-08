@@ -617,3 +617,4 @@ html,body{overflow-x:clip}
 .guide.l svg{transform:none;margin-left:-6px}.guide.r svg{transform:scaleX(-1);margin-right:-6px}
 .tlflow{top:0;height:90px;overflow:visible}
 .tp{top:24px}
+.scroll{overflow-y:hidden}
