@@ -640,3 +640,4 @@ html,body{overflow-x:clip}
 .pf,.pb{position:relative;inset:auto;grid-area:1/1;justify-content:flex-start!important;min-height:inherit}
 .pb p{margin:16px 0 18px}
 .pb a{margin-top:auto}
+@media (max-width:860px){.tlsteps li{align-content:start}.tlsteps li:last-child{min-height:0;padding-bottom:120px}}
