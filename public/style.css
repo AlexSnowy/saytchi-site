@@ -618,3 +618,25 @@ html,body{overflow-x:clip}
 .tlflow{top:0;height:90px;overflow:visible}
 .tp{top:24px}
 .scroll{overflow-y:hidden}
+/* timeline: stream from step 4 (desktop + mobile) */
+.tld{overflow:visible}
+.tld .tlflow{position:absolute;left:62px;top:-14px;right:auto;width:260px;height:90px;pointer-events:none;z-index:3}
+.tld .tp{top:24px;left:0}
+@media (max-width:860px){
+ .tl .tlline{display:none}
+ .tlsteps li{position:relative}
+ .tlsteps li:not(:last-child)::before{content:"";position:absolute;left:34px;top:74px;bottom:-26px;width:6px;margin-left:-3px;border-radius:6px;background:linear-gradient(180deg,var(--tq),var(--sun));transform-origin:top;transform:scaleY(0);transition:transform .7s ease}
+ .tlsteps li:nth-child(2)::before{background:linear-gradient(180deg,#8fd36a,var(--sun));transition-delay:.4s}
+ .tlsteps li:nth-child(3)::before{background:linear-gradient(180deg,var(--sun),var(--red));transition-delay:.8s}
+ .tl.in .tlsteps li::before{transform:scaleY(1)}
+ .tld .tlflow{display:block;left:22px;top:62px;width:40px;height:160px}
+ .tld .tp{animation-name:tpfall;top:0}
+}
+@keyframes tpfall{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--mx),var(--my)) scale(var(--s))}}
+.tlsteps li:last-child{padding-bottom:0}
+@media (max-width:860px){.tlsteps li:last-child{min-height:220px}}
+/* pain flip cards: faces stacked in grid so card height fits the taller side */
+.pin{display:grid;height:auto}
+.pf,.pb{position:relative;inset:auto;grid-area:1/1;justify-content:flex-start!important;min-height:inherit}
+.pb p{margin:16px 0 18px}
+.pb a{margin-top:auto}
