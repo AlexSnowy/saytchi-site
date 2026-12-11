@@ -148,12 +148,16 @@
       const st = +ls('xp_start') || Date.now();
       const left = Math.max(0, 3600 - Math.floor((Date.now() - st) / 1000));
       xcd.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+      if (!left && !xp.hidden) setTimeout(close, 1500);
     };
     const open = () => {
       if (!xp.hidden || ss('xp_shown') || ls('lead_sent')) return;
       if (Date.now() - t0 < 8000) return;
+      // час истёк: не показываем 7 дней, потом даём новый час
+      const st0 = +ls('xp_start') || 0, age = Date.now() - st0;
+      if (st0 && age > 3600e3 && age < 7 * 864e5) return;
       ss('xp_shown', '1');
-      if (!ls('xp_start')) ls('xp_start', String(Date.now()));
+      if (!st0 || age >= 7 * 864e5) ls('xp_start', String(Date.now()));
       tickX(); timerId = setInterval(tickX, 1000);
       xp.hidden = false; document.body.style.overflow = 'hidden';
       setTimeout(() => xp.querySelector('input[name=n]').focus({ preventScroll: true }), 400);
