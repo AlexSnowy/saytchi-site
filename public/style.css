@@ -641,3 +641,6 @@ html,body{overflow-x:clip}
 .pb p{margin:16px 0 18px}
 .pb a{margin-top:auto}
 @media (max-width:860px){.tlsteps li{align-content:start}.tlsteps li:last-child{min-height:0;padding-bottom:120px}}
+.cases .casegrid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.cases .casegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.casebody{padding:20px 20px 24px}.casebody h3{font-size:22px}.casebody p{font-size:15px}.casebody li{font-size:14.5px}}
+@media (min-width:640px) and (max-width:999px){.cases .casegrid{max-width:640px;margin-left:auto;margin-right:auto}}
