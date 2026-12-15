@@ -644,3 +644,21 @@ html,body{overflow-x:clip}
 .cases .casegrid{grid-template-columns:minmax(0,1fr)}
 @media (min-width:1000px){.cases .casegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.casebody{padding:20px 20px 24px}.casebody h3{font-size:22px}.casebody p{font-size:15px}.casebody li{font-size:14.5px}}
 @media (min-width:640px) and (max-width:999px){.cases .casegrid{max-width:640px;margin-left:auto;margin-right:auto}}
+
+/* review */
+.cases .revt{margin:48px 0 18px;font-size:26px}
+.review{margin:0;position:relative;background:linear-gradient(135deg,#0f1a4a,#1b2f7a);color:#fff;border-radius:26px;padding:38px 40px 32px;box-shadow:0 24px 60px -28px rgba(10,20,60,.6)}
+.review .rvq{position:absolute;top:-6px;left:26px;font-size:120px;line-height:1;color:#1fbf9f;font-family:Georgia,serif}
+.review blockquote{margin:0;display:grid;gap:12px;font-size:17px;line-height:1.6}
+.review blockquote p{margin:0;color:#e9edff}.review blockquote p:first-child{font-size:20px;font-weight:700;color:#fff}
+.review figcaption{margin-top:22px;display:flex;flex-direction:column;gap:4px}.review figcaption b{color:#fff}
+.review figcaption span{color:#aeb8e6;font-size:14px}.review figcaption a{color:#7fe3cf}
+@media(max-width:700px){.review{padding:34px 22px 24px}.review blockquote{font-size:15.5px}.review blockquote p:first-child{font-size:18px}}
+.review{padding-top:64px}.review .rvq{top:8px;font-size:96px}
+@media(max-width:700px){.review{padding-top:58px}.review .rvq{top:6px;left:18px;font-size:84px}}
+/* fixes 15.12 */
+.dprice b{white-space:nowrap}
+.rdperks + h3,.rdperks ~ h3{margin-top:36px}
+.shero:not(:has(.pghero)){padding-bottom:clamp(20px,3vw,36px)}
+.shero + .band{padding-top:clamp(24px,3.5vw,48px)}
+@media(max-width:480px){.cdbox .cd.big{font-size:clamp(20px,6vw,26px);white-space:nowrap}}
