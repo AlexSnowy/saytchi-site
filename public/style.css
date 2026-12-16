@@ -662,3 +662,19 @@ html,body{overflow-x:clip}
 .shero:not(:has(.pghero)){padding-bottom:clamp(20px,3vw,36px)}
 .shero + .band{padding-top:clamp(24px,3.5vw,48px)}
 @media(max-width:480px){.cdbox .cd.big{font-size:clamp(20px,6vw,26px);white-space:nowrap}}
+/* seo boost 17.12 */
+.casebtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.casebody .casebtns .btn{margin-top:0}
+.tldrb{padding-top:0!important;padding-bottom:0!important}
+.tldr{background:#f4f7ff;border:1px solid rgba(23,45,140,.12);border-left:5px solid #1fbf9f;border-radius:20px;padding:22px 26px;margin-top:8px}
+.tldr h2{font-size:20px;margin:0 0 12px}
+.tldr dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 26px}
+.tldr dl div{display:flex;flex-direction:column;gap:2px}
+.tldr dt{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#5a6378;font-weight:700}
+.tldr dd{margin:0;font-weight:600;color:#0f1a4a;line-height:1.45}
+.casepage .casepic{display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(10,20,60,.1);box-shadow:0 18px 50px -24px rgba(10,20,60,.4);margin-bottom:22px;background:#eef1f7}
+.casepage .casepic .cbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f4f6fb;border-bottom:1px solid rgba(10,20,60,.08)}
+.casepage .casepic .cbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.casepage .casepic .cbar i:nth-child(2){background:#febc2e}.casepage .casepic .cbar i:nth-child(3){background:#28c840}
+.casepage .casepic .cbar em{font-style:normal;font-size:12px;color:#5a6378;margin-left:10px;background:#fff;border-radius:8px;padding:3px 12px}
+.casepage .casepic img{display:block;width:100%;height:auto}
+.casepage .review{margin:12px 0 22px}
+.casebtns .btn{padding:10px 16px;font-size:14px}
