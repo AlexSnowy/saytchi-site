@@ -3,7 +3,7 @@
 CONFIG = {
     "brand": "MIJOZ BOR",
     "domain": "https://mijozbor.uz",
-    "telegram": "THEPLAN_UZ",          # без @
+    "telegram": "SAYTCHI_UZ_BOT",          # без @
     "phone": "+998 91 006-00-16",
     "phone_raw": "+998910060016",
     "email": "hello@mijozbor.uz",

@@ -508,6 +508,8 @@ def main():
         if os.path.exists(src): shutil.copy(src, os.path.join(OUT, f))
     imgs = os.path.join(here, "img")
     if os.path.isdir(imgs): shutil.copytree(imgs, os.path.join(OUT, "img"))
+    from instrument import apply
+    apply(OUT)
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print("OK", OUT, n, "files")
 

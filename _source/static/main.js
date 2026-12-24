@@ -44,7 +44,15 @@
   // заявка → бот в Telegram (Google, затем Cloudflare). «Прогреваем» Google заранее, чтобы первая отправка была быстрой
   const forms = document.querySelectorAll('.form[data-api]');
   let warmed = false;
-  const warm = () => { if (warmed || !forms.length) return; warmed = true; const g = forms[0].dataset.api.split('|')[0]; fetch(g, { method: 'GET', mode: 'no-cors' }).catch(() => {}); };
+  // примерная локация по IP (город, страна) — только для заявки
+  let geoP = null;
+  const tmo = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(() => r(''), ms))]);
+  const geo = () => geoP || (geoP = fetch('https://ipwho.is/?fields=city,region,country').then(r => r.json())
+    .then(g => [g.city, g.region !== g.city ? g.region : '', g.country].filter(Boolean).join(', '))
+    .catch(() => fetch('https://get.geojs.io/v1/ip/geo.json').then(r => r.json()).then(g => [g.city, g.country].filter(Boolean).join(', ')))
+    .catch(() => ''));
+  const dev = () => { const u = navigator.userAgent; const os = /iPhone|iPad/.test(u) ? 'iOS' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Linux'; return (/Mobi|Android|iPhone/.test(u) ? '📱 ' : '💻 ') + os; };
+  const warm = () => { if (warmed || !forms.length) return; warmed = true; geo(); const g = forms[0].dataset.api.split('|')[0]; fetch(g, { method: 'GET', mode: 'no-cors' }).catch(() => {}); };
   setTimeout(warm, 2500);
   forms.forEach(f => {
     f.addEventListener('focusin', warm);
@@ -54,7 +62,9 @@
       const n = f.n.value.trim(), p = f.p.value.trim(), w = (f.w && f.w.type === 'hidden') ? f.w.value : (pick || (f.w ? f.w.value : ''));
       btn.disabled = true; btn.textContent = f.dataset.sending || '…';
       ok.hidden = true;
-      const body = JSON.stringify({ n, p, w, hp: f.hp.value, lang: f.dataset.lang, page: location.pathname });
+      let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+      const where = await tmo(geo(), 2500);
+      const body = JSON.stringify({ n, p, w, hp: f.hp.value, lang: (f.dataset.lang || document.documentElement.lang || '').slice(0, 2), page: location.host + location.pathname + ' ' + (window.mbFunnel?.context(f) || ''), geo: where, tz, dev: dev() });
       let sent = false;
       for (const api of f.dataset.api.split('|')) {
         for (let attempt = 0; attempt < 2 && !sent; attempt++) {
@@ -71,11 +81,12 @@
       ok.hidden = false; ok.textContent = '';
       if (sent) {
         ok.textContent = '✓ ' + f.dataset.ok;
+        window.mbFunnel?.result(f, true);
         f.reset(); pick = '';
         try { localStorage.setItem('lead_sent', '1'); } catch (_) {}
-        try { if (typeof gtag === 'function') gtag('event', 'generate_lead'); } catch (_) {}
       } else {
-        const a = document.createElement('a'); a.href = `https://t.me/${f.dataset.tg}?text=${encodeURIComponent(`${n}\n${p}\n${w}`)}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Telegram';
+        window.mbFunnel?.result(f, false);
+        const a = document.createElement('a'); a.href = window.mbFunnel?.fallback() || 'https://t.me/SAYTCHI_UZ_BOT?start=' + (f.dataset.lang || 'uz') + '_site_fallback'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Telegram';
         const t = document.createElement('a'); t.href = 'tel:' + f.dataset.phraw; t.textContent = f.dataset.phone;
         ok.append(f.dataset.fail + ' ', a, ' · ', t);
       }
@@ -137,12 +148,16 @@
       const st = +ls('xp_start') || Date.now();
       const left = Math.max(0, 3600 - Math.floor((Date.now() - st) / 1000));
       xcd.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+      if (!left && !xp.hidden) setTimeout(close, 1500);
     };
     const open = () => {
       if (!xp.hidden || ss('xp_shown') || ls('lead_sent')) return;
       if (Date.now() - t0 < 8000) return;
+      // час истёк: не показываем 7 дней, потом даём новый час
+      const st0 = +ls('xp_start') || 0, age = Date.now() - st0;
+      if (st0 && age > 3600e3 && age < 7 * 864e5) return;
       ss('xp_shown', '1');
-      if (!ls('xp_start')) ls('xp_start', String(Date.now()));
+      if (!st0 || age >= 7 * 864e5) ls('xp_start', String(Date.now()));
       tickX(); timerId = setInterval(tickX, 1000);
       xp.hidden = false; document.body.style.overflow = 'hidden';
       setTimeout(() => xp.querySelector('input[name=n]').focus({ preventScroll: true }), 400);

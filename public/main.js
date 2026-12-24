@@ -64,7 +64,7 @@
       ok.hidden = true;
       let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
       const where = await tmo(geo(), 2500);
-      const body = JSON.stringify({ n, p, w, hp: f.hp.value, lang: (f.dataset.lang || document.documentElement.lang || '').slice(0, 2), page: location.host + location.pathname, geo: where, tz, dev: dev() });
+      const body = JSON.stringify({ n, p, w, hp: f.hp.value, lang: (f.dataset.lang || document.documentElement.lang || '').slice(0, 2), page: location.host + location.pathname + ' ' + (window.mbFunnel?.context(f) || ''), geo: where, tz, dev: dev() });
       let sent = false;
       for (const api of f.dataset.api.split('|')) {
         for (let attempt = 0; attempt < 2 && !sent; attempt++) {
@@ -81,12 +81,12 @@
       ok.hidden = false; ok.textContent = '';
       if (sent) {
         ok.textContent = '✓ ' + f.dataset.ok;
-        try { window.ym && ym(114815831, 'reachGoal', 'lead'); window.gtag && gtag('event', 'generate_lead', { lang: f.dataset.lang }); } catch (_) {}
+        window.mbFunnel?.result(f, true);
         f.reset(); pick = '';
         try { localStorage.setItem('lead_sent', '1'); } catch (_) {}
-        try { if (typeof gtag === 'function') gtag('event', 'generate_lead'); } catch (_) {}
       } else {
-        const a = document.createElement('a'); a.href = `https://t.me/${f.dataset.tg}?text=${encodeURIComponent(`${n}\n${p}\n${w}`)}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Telegram';
+        window.mbFunnel?.result(f, false);
+        const a = document.createElement('a'); a.href = window.mbFunnel?.fallback() || 'https://t.me/SAYTCHI_UZ_BOT?start=' + (f.dataset.lang || 'uz') + '_site_fallback'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Telegram';
         const t = document.createElement('a'); t.href = 'tel:' + f.dataset.phraw; t.textContent = f.dataset.phone;
         ok.append(f.dataset.fail + ' ', a, ' · ', t);
       }
@@ -177,8 +177,3 @@
     if (matchMedia('(pointer:coarse)').matches) setTimeout(open, 40000);
   }
 }
-
-// цели: клики по Telegram и телефону
-document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return;
-  const g = a.href.startsWith('https://t.me') ? 'telegram' : a.href.startsWith('tel:') ? 'phone' : '';
-  if (g) try { window.ym && ym(114815831, 'reachGoal', g); window.gtag && gtag('event', 'contact_' + g); } catch (_) {} });
