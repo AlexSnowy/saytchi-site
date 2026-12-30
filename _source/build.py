@@ -149,13 +149,14 @@ def header(lang, slug, cur):
 def logo_svg():
     return '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'brand','mark.txt')).read() + '</svg>'
 
-def promo_bar(lang):
+def promo_bar(lang, cur):
     u, w = UI[lang], W[lang]
+    target = '#ready' if cur == page_path(lang) else rel(cur, page_path(lang)) + '#ready'
     gift = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg>'
     return f'''<div class="promo"><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i>
 <div class="wrap promoin"><span class="gift">{gift}</span><b class="pt">{E(w["promo_t"])}</b><span class="px">{E(w["promo_x"])}</span>
 <span class="cd chips" data-end="{CONFIG["promo_end"]}" data-l="{E(u['d'])}|{E(u['h'])}|{E(u['m'])}|{E(u['s'])}"></span>
-<a class="pbtn" href="#ready">{E(w["promo_btn"])} →</a></div></div>'''
+<a class="pbtn" href="{target}">{E(w["promo_btn"])} →</a></div></div>'''
 
 def arrow(text, side="l"):
     return f'''<div class="guide {side} rv"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="ap" d="M10 8 C 60 6, 96 26, 92 70"/><path class="ah" d="M78 58 L92 74 L104 56"/></svg><span>{E(text)}</span></div>'''
@@ -301,7 +302,7 @@ def build_home(lang):
     marq = "".join(f'<span>{E(x)}</span><i>✦</i>' for x in w["marq"])
     stb = "".join(f'<div class="rv"><b>{E(a)}</b><span>{E(c)}</span></div>' for a, c in w["st_b"])
     body = f'''<body>
-{promo_bar(lang)}
+{promo_bar(lang, cur)}
 {header(lang, "", cur)}
 <main>
 <section class="hero band"><div class="wrap heroin">
@@ -365,7 +366,7 @@ def build_service(lang, k, slug, pk):
     faq = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in s["faq"])
     others = "".join(f'<a class="chip" href="{rel(cur, page_path(lang, sl))}">{E(SV[kk][lang]["name"])}</a>' for kk, sl, *_ in SERVICES if kk != k)
     body = f'''<body>
-{promo_bar(lang)}
+{promo_bar(lang, cur)}
 {header(lang, slug, cur)}
 <main>
 <section class="band shero"><div class="wrap">
