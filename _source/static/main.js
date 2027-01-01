@@ -6,17 +6,51 @@
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); b.setAttribute('aria-expanded', false); }));
   }
 
-  // обратный отсчёт до конца акции
-  const cds = document.querySelectorAll('.cd');
-  const tick = () => cds.forEach(el => {
-    const end = new Date(el.dataset.end).getTime(), l = (el.dataset.l || 'd|h|m|s').split('|');
-    let t = Math.max(0, end - Date.now()) / 1000;
-    const d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = Math.floor(t % 60);
+  // Все счётчики новогодней акции используют одно время окончания из CONFIG.
+  const cds = document.querySelectorAll('.cd[data-end]');
+  let pick = '';
+  const finishPromo = () => {
+    document.querySelector('.promo')?.remove();
+    const copy = {
+      ru: ['Акция завершена', 'Готовые сайты', 'Уточнить цену', 'Готовый сайт'],
+      en: ['Offer ended', 'Ready-made websites', 'Request a quote', 'Ready-made website'],
+      uz: ['Aksiya tugadi', 'Tayyor saytlar', 'Narxni biliş', 'Tayyor sayt'],
+      'uz-Latn': ['Aksiya tugadi', 'Tayyor saytlar', 'Narxni bilish', 'Tayyor sayt'],
+      'uz-Cyrl': ['Акция тугади', 'Тайёр сайтлар', 'Нархни билиш', 'Тайёр сайт']
+    };
+    const [ended, title, quote, service] = copy[document.documentElement.lang] || copy.uz;
+    const setText = (selector, text) => document.querySelectorAll(selector).forEach(el => { el.textContent = text; });
+    document.querySelectorAll('.rdwrap').forEach(wrap => {
+      const heading = wrap.closest('section')?.querySelector('h2');
+      if (heading) heading.textContent = title;
+    });
+    setText('#ready .rhead .tag, .rd .rdprice em', ended);
+    document.querySelectorAll('#ready .cdbox, #ready .rhead .sub, .rd .rdoff').forEach(el => el.remove());
+    // Сохраняем цены прошедшей акции для справки. Новую цену согласовываем отдельно.
+    const option = document.querySelector('.form select[name="w"]')?.options[5];
+    if (option && option.textContent.includes('50%')) option.textContent = service;
+    document.querySelectorAll('.rd [data-pick]').forEach(a => {
+      const name = a.closest('.rd')?.querySelector('h3')?.textContent;
+      const label = name ? service + ' — ' + name : service;
+      if (pick === a.dataset.pick) pick = label;
+      a.dataset.pick = label;
+      a.textContent = quote;
+    });
+  };
+  const tick = () => {
+    const left = Date.parse(cds[0].dataset.end) - Date.now();
+    if (!(left > 0)) return finishPromo();
+    const t = Math.ceil(left / 1000);
+    const d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
     const p = n => String(n).padStart(2, '0');
-    if (el.classList.contains('chips')) el.innerHTML = `<em>${d}<small>${l[0]}</small></em><em>${p(h)}<small>${l[1]}</small></em><em>${p(m)}<small>${l[2]}</small></em><em>${p(s)}<small>${l[3]}</small></em>`;
-    else el.textContent = `${d} ${l[0]} ${p(h)} ${l[1]} ${p(m)} ${l[2]} ${p(s)} ${l[3]}`;
-  });
-  if (cds.length) { tick(); setInterval(tick, 1000); }
+    cds.forEach(el => {
+      const l = (el.dataset.l || 'd|h|m|s').split('|');
+      if (el.classList.contains('chips')) el.innerHTML = `<em>${d}<small>${l[0]}</small></em><em>${p(h)}<small>${l[1]}</small></em><em>${p(m)}<small>${l[2]}</small></em><em>${p(s)}<small>${l[3]}</small></em>`;
+      else el.textContent = `${d} ${l[0]} ${p(h)} ${l[1]} ${p(m)} ${l[2]} ${p(s)} ${l[3]}`;
+    });
+    setTimeout(tick, Math.min(1000, left));
+  };
+  if (cds.length) tick();
 
   // «печатающийся» поисковый запрос
   const ty = document.querySelector('.typed');
@@ -34,7 +68,6 @@
   });
 
   // кнопки «Хочу этот сайт» — выбираем пункт в форме
-  let pick = '';
   document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
     pick = a.dataset.pick;
     const sel = document.querySelector('.form select');
