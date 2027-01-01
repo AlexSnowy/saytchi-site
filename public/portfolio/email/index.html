@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Studio Notes · Responsive email by Mijoz Bor</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edece6;color:#19362e;font:14px Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #d1d5cd}
+.bar,.tools,.modes,.brand{display:flex;align-items:center}
+.bar{max-width:1120px;margin:auto;padding:14px 24px;justify-content:space-between;gap:12px}
+.brand{gap:10px;color:inherit;text-decoration:none;line-height:1.3}
+.brand strong,.brand small{display:block}
+.brand strong{font-size:18px;letter-spacing:-.6px}
+.brand small{font-size:12px;color:#52655d}
+.tools{gap:16px}
+.modes{padding:3px;background:#f0f1ec;border-radius:9px}
+button,.source{cursor:pointer;border:0;color:inherit;font:600 13px/20px Arial,sans-serif;padding:8px 13px;border-radius:6px;background:transparent}
+button[aria-pressed=true]{background:#19362e;color:white}
+button:not([aria-pressed=true]):hover{background:#e1e4da}
+:focus-visible{outline:3px solid #ae4626;outline-offset:2px}
+.option{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px}
+input{accent-color:#19362e;width:16px;height:16px;margin:0}
+.tools[hidden],main [hidden]{display:none}
+main{margin:24px auto 32px;max-width:calc(100% - 24px)}
+iframe{width:100%;max-width:600px;height:700px;display:block;margin:auto;border:0;box-shadow:0 6px 24px #1e351a11}
+iframe.phone{max-width:375px}
+pre{font:13px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:940px;margin:auto;padding:24px;color:#fffcf1;background:#19362e;border-radius:10px}
+footer{text-align:center;margin:18px 0 0;color:#52625b;font-size:12px;line-height:1.8}
+footer a{color:#24493e;text-underline-offset:3px}
+@media(max-width:650px){
+ .bar{padding:12px 14px;flex-direction:column;align-items:stretch}
+ .tools{justify-content:space-between;gap:6px}
+ button{padding:7px 9px;font-size:12px}
+ main{margin:14px auto 24px}
+ pre{font-size:12px;padding:14px}
+}
+@media(max-width:400px){#phone{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="/en/"><img src="/favicon.svg" width="35" height="35" alt=""><span><strong>Mijoz Bor</strong><small>Responsive email sample</small></span></a>
+    <div class="tools" hidden>
+      <div class="modes" role="group" aria-label="Preview">
+        <button id="full" aria-pressed="true">Preview</button>
+        <button id="phone" aria-pressed="false">Mobile</button>
+        <button id="code" aria-pressed="false">HTML</button>
+      </div>
+      <label class="option"><input type="checkbox" id="images" checked>Show images</label>
+    </div>
+  </div>
+</header>
+<main>
+  <iframe src="letter.html" title="Studio Notes, issue 01"></iframe>
+  <pre hidden tabindex="0" aria-label="Email HTML source"></pre>
+  <footer>Browser preview &nbsp;·&nbsp; <a href="letter.html" target="_blank" rel="noopener">Open email alone</a> &nbsp;·&nbsp; <a href="/portfolio/films/">More films</a></footer>
+</main>
+<script>
+const frame = document.querySelector('iframe')
+const panel = document.querySelector('pre')
+const tools = document.querySelector('.tools')
+const images = document.querySelector('#images')
+const modes = [...tools.querySelectorAll('button')]
+const phone = document.querySelector('#phone')
+let observer
+function update() {
+  const doc = frame.contentDocument
+  if (!doc?.body) return
+  const poster = doc.querySelector('img')
+  if (!poster) return
+  const link = poster.parentElement
+  let alt = link.querySelector('span')
+  if (!alt) {
+    alt = doc.createElement('span')
+    alt.textContent = poster.alt
+    alt.style.padding = '18px'
+    link.appendChild(alt)
+  }
+  poster.style.display = images.checked ? 'block' : 'none'
+  alt.style.display = images.checked ? 'none' : 'block'
+}
+function activate(mode) {
+  for (const button of modes) button.setAttribute('aria-pressed',String(button === mode))
+  frame.classList.toggle('phone',mode === phone)
+  panel.hidden = mode.id !== 'code'
+  frame.hidden = !panel.hidden
+  images.parentElement.style.visibility = panel.hidden ? 'visible' : 'hidden'
+  if (panel.hidden) update()
+}
+for (const mode of modes) mode.addEventListener('click',()=>activate(mode))
+images.addEventListener('change', update)
+function ready() {
+  const doc = frame.contentDocument
+  const table = doc?.querySelector('body > table')
+  if (!table) return
+  observer?.disconnect()
+  observer = new ResizeObserver(()=>{
+    if (!frame.hidden) frame.style.height = Math.ceil(table.getBoundingClientRect().height) + 'px'
+  })
+  observer.observe(table)
+  update()
+}
+frame.addEventListener('load',ready)
+ready()
+const small = matchMedia('(max-width:400px)')
+small.addEventListener('change',()=>{ if(small.matches && frame.classList.contains('phone')) activate(modes[0]) })
+fetch('letter.html').then(response=>{
+  if (!response.ok) throw Error()
+  return response.text()
+}).then(html=>{
+  panel.textContent = html
+  tools.hidden = false
+}).catch(()=>{ tools.hidden = false; document.querySelector('#code').hidden = true })
+</script>
+</body>
+</html>
