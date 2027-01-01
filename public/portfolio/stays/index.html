@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Compare stays in Kochi · Mijoz Bor demo</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#173e38;--line:#d8dbd0;--muted:#53655f;--paper:#faf9f4;--accent:#a54a2a}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui, sans-serif}
+header,main,footer{max-width:1000px;margin:auto;padding-inline:32px}
+header,footer,.brand,.control,.heading{display:flex;align-items:center;justify-content:space-between}
+header{height:70px;border-bottom:1px solid var(--line);font-size:13px}
+.brand{gap:9px;color:inherit;text-decoration:none;font-weight:720;font-size:16px;letter-spacing:-.4px}
+header span,footer,.sub{color:var(--muted)}
+a{color:inherit;text-underline-offset:4px}
+.heading{padding:30px 0 21px;align-items:end}
+h1,h2,p{margin:0}
+h1,h2,.total{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(36px,5vw,55px);line-height:1.12;letter-spacing:-1.8px}
+h1 i{color:var(--accent);font-weight:400}
+.heading p{font-size:14px;padding:0 0 5px 14px}
+.inputs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.input{min-width:0;padding:14px 22px;background:white}
+.tag{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:4px}
+input,button,textarea{font:inherit;color:inherit}
+input{border:0;background:white;width:100%;padding:0;min-width:0;height:36px;font-weight:620}
+button{cursor:pointer;border:none;background:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #bc6627;outline-offset:3px}
+.control button,.close{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid #bbc7bf;border-radius:50%;font-size:21px;line-height:1}
+.control button:hover:not(:disabled),.close:hover{background:#e4eee7}
+.control output{font-weight:630;font-variant-numeric:tabular-nums}
+button:disabled{opacity:.35;cursor:default}
+#summary{min-height:55px;display:flex;align-items:center;gap:10px;padding:12px 0;font-size:15px;font-weight:570}
+#summary:before{content:"";display:block;flex-shrink:0;width:19px;height:2px;background:var(--accent)}
+.overview{display:none}
+section{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article{display:flex;flex-direction:column;border:1px solid var(--line);background:white;border-radius:18px;overflow:hidden}
+article img{display:block;width:100%;height:clamp(148px,17vw,203px);object-fit:cover;background:#e6e5df}
+.details{display:flex;flex-direction:column;flex:1;padding:23px}
+h2{font-size:clamp(26px,3vw,33px);line-height:1.12;letter-spacing:-.9px}
+.details .sub{font-size:14px;margin:7px 0 17px}
+.rate{margin-top:auto;border-top:1px solid var(--line);padding:16px 0;display:flex;gap:9px;align-items:center;justify-content:space-between}
+.total{font-size:30px;line-height:1.2;letter-spacing:-.7px;white-space:nowrap}
+.math{color:var(--muted);font-size:13px;text-align:right}
+.action{width:100%;border-radius:10px;padding:13px 14px;background:var(--ink);color:white;font-size:15px;font-weight:620;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.action:hover:not(:disabled){background:#286357}
+.action span{font:20px/1 Georgia}
+footer{padding-block:21px;gap:12px;font-size:13px;flex-wrap:wrap}
+dialog{max-width:min(465px,calc(100% - 24px));width:100%;border:1px solid var(--line);border-radius:20px;padding:26px;color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:#112e29a8}
+dialog .close{float:right;margin:-6px -6px 0 12px}
+dialog h2{margin:14px 0}
+textarea{display:block;border:1px solid #bcc8bf;border-radius:10px;background:white;width:100%;padding:15px;resize:vertical;line-height:1.6}
+dialog .sub{font-size:14px;margin:14px 0}
+@media(min-width:761px) and (max-height:820px){
+  header{height:56px}
+  .heading{padding:14px 0}
+  h1{font-size:43px}
+  .input{padding-block:9px}
+  #summary{min-height:43px;padding:9px 0}
+  article img{height:clamp(126px,22vh,176px)}
+  .details{padding:17px 21px}
+  .details .sub{margin-bottom:12px}
+  .rate{padding:12px 0}
+  footer{padding-block:12px}
+}
+@media(max-width:760px){
+  header,main,footer{padding-inline:18px}
+  .heading{display:block;padding:22px 0 15px}
+  .heading p{padding:4px 0 0}
+  .details{padding:16px}
+  .input{padding:12px 14px}
+  .rate{flex-wrap:wrap}
+  .math{font-size:12px;text-align:left}
+  section{gap:14px}
+}
+@media(max-width:600px){
+  header{height:57px;font-size:12px}
+  .inputs{grid-template-columns:1fr 1fr}
+  .input:first-child{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+  .input:first-child .tag{margin:0;white-space:nowrap}
+  input{text-align:right}
+  .control button{width:39px;height:39px}
+  .overview{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding-top:15px}
+  .overview div+div{border-left:1px solid var(--line)}
+  .overview b{display:block;font:24px/1.25 Georgia,serif}
+  .overview span{font-size:13px;color:var(--muted)}
+  #summary{font-size:14px}
+  section{grid-template-columns:1fr}
+  article img{height:clamp(116px,36vw,188px)}
+  .details .sub{margin:6px 0 12px}
+  .rate{padding:12px 0}
+  .input{padding:10px 12px}
+  .total{font-size:26px}
+  dialog{padding:19px}
+  textarea{font-size:16px;line-height:1.42;height:min(34vh,220px)}
+}
+@media(max-width:360px){
+  header,main,footer{padding-inline:12px}
+  .input{padding-inline:9px}
+  .details{padding:14px}
+  .action{font-size:14px;padding-inline:11px}
+  textarea{height:min(40vh,264px);padding:10px}
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/en/"><img src="/favicon.svg" width="31" height="31" alt="">Mijoz Bor</a><span>Interactive demo</span></header>
+<main>
+  <div class="heading"><h1>Stay in <i>Kochi</i></h1><p class="sub">Compare the total for your group.</p></div>
+  <div class="inputs">
+    <label class="input"><span class="tag">Check-in</span><input id="arrival" type="date" required></label>
+    <div class="input"><span class="tag">Nights</span>
+      <div class="control"><button data-field="nights" data-by="-1" aria-label="Remove a night">−</button>
+        <output id="nights" aria-label="Nights">3</output>
+        <button data-field="nights" data-by="1" aria-label="Add a night">+</button></div>
+    </div>
+    <div class="input"><span class="tag">Guests</span>
+      <div class="control"><button data-field="guests" data-by="-1" aria-label="Remove a guest">−</button>
+        <output id="guests" aria-label="Guests">3</output>
+        <button data-field="guests" data-by="1" aria-label="Add a guest">+</button></div>
+    </div>
+  </div>
+  <noscript>Please turn on JavaScript to calculate sample totals.</noscript>
+  <div class="overview" aria-hidden="true">
+    <div><span id="hotelLabel"></span><b id="hotelTotal"></b></div>
+    <div><span>1 apartment</span><b id="aptTotal"></b></div>
+  </div>
+  <p id="summary" role="status"></p>
+  <section aria-label="Sample accommodation options">
+    <article>
+      <img src="https://images.unsplash.com/photo-1542665952-14513db15293?auto=format&amp;fit=crop&amp;w=1200&amp;h=640&amp;q=80" alt="A hotel lobby lit by chandeliers" width="1200" height="640">
+      <div class="details">
+        <span class="tag">Hotel · Up to 2 per room</span>
+        <h2 id="rooms">Hotel rooms</h2>
+        <p class="sub">Breakfast included · Daily housekeeping</p>
+        <div class="rate"><strong class="total"></strong><span class="math"></span></div>
+        <button class="action" disabled>Enquire about the hotel <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+    <article>
+      <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&amp;fit=crop&amp;w=1200&amp;h=640&amp;q=80" alt="A bright living room with a sofa next to the kitchen" width="1200" height="640">
+      <div class="details">
+        <span class="tag">Serviced apartment · Up to 4</span>
+        <h2>Two-bedroom apartment</h2>
+        <p class="sub">Private kitchen · Shared living space</p>
+        <div class="rate"><strong class="total"></strong><span class="math"></span></div>
+        <button class="action" disabled>Enquire about the apartment <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+  </section>
+</main>
+<footer><span>Sample stays and rates. This demo only prepares a message.</span><a href="/en/sayt-mehmonxona/">Hotel website design ↗</a></footer>
+<dialog aria-labelledby="title">
+  <button class="close" aria-label="Close preview">×</button>
+  <span class="tag">Enquiry preview</span>
+  <h2 id="title">Your stay in Kochi</h2>
+  <textarea aria-label="Booking enquiry" rows="6" readonly></textarea>
+  <p class="sub">This is a sample. Nothing is sent or reserved.</p>
+  <button id="select" class="action">Select message <span aria-hidden="true">↗</span></button>
+</dialog>
+<script>
+const find = selector => document.querySelector(selector)
+const date = find('#arrival')
+const modal = find('dialog')
+const day = 86400000
+const fmt = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+const money = n => '₹' + n.toLocaleString('en-IN')
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's')
+const iso = ms => new Date(ms).toISOString().slice(0,10)
+// Anchor the calendar to Kochi (UTC+05:30), even for guests abroad.
+const today = iso(Date.now() + 330 * 60000)
+date.min = today
+date.max = iso(Date.parse(today) + 365 * day)
+date.value = iso(Date.parse(today) + 7 * day)
+const trip = {guests:3, nights:3}
+const max = {guests:4, nights:30}
+function compare({guests, nights}) {
+  const rooms = Math.ceil(guests / 2)
+  const hotel = rooms * 2400 * nights
+  const flat = 4200 * nights
+  return {rooms, hotel, flat, saving:Math.abs(hotel - flat)}
+}
+function refresh() {
+  const {guests, nights} = trip
+  const {rooms, hotel, flat, saving} = compare(trip)
+  const stay = plural(nights, 'night')
+  const party = plural(guests, 'guest')
+  const roomText = plural(rooms, 'hotel room')
+  find('#rooms').textContent = roomText
+  find('#hotelLabel').textContent = roomText
+  find('#hotelTotal').textContent = money(hotel)
+  find('#aptTotal').textContent = money(flat)
+  for (const b of document.querySelectorAll('[data-by]')) {
+    const key = b.dataset.field
+    find('#'+key).value = trip[key]
+    b.disabled = trip[key] === (b.dataset.by === '1' ? max[key] : 1)
+  }
+  const ok = date.validity.valid && Number.isFinite(date.valueAsNumber)
+  const dates = ok ? fmt.format(date.valueAsNumber) + ' to ' + fmt.format(date.valueAsNumber + nights * day) : ''
+  const cheaper = hotel < flat ? 'The hotel' : 'The apartment'
+  find('#summary').textContent = ok
+    ? cheaper + ' costs ' + money(saving) + ' less for ' + party + ' over ' + stay + '.'
+    : 'Choose a check-in date from today through ' + fmt.format(Date.parse(date.max)) + '.'
+  document.querySelectorAll('article').forEach((card, i) => {
+    const total = money(i ? flat : hotel)
+    const description = i ? 'a two-bedroom serviced apartment' : roomText
+    card.querySelector('.total').textContent = total
+    card.querySelector('.math').textContent = (i ? money(4200) : money(2400) + ' × ' + plural(rooms,'room')) + ' × ' + stay
+    const action = card.querySelector('button')
+    action.disabled = !ok
+    action.onclick = () => {
+      if (!date.reportValidity()) return
+      find('textarea').value = 'Hello! Could you check availability for ' + description + ' in Kochi for ' + party +
+        ' from ' + dates + ' (' + stay + ')? The estimate is ' + total + '. Could you confirm the final price including taxes?'
+      modal.showModal()
+    }
+  })
+}
+for (const b of document.querySelectorAll('[data-by]')) b.onclick = () => {
+  trip[b.dataset.field] += Number(b.dataset.by)
+  refresh()
+}
+date.addEventListener('input', refresh)
+date.addEventListener('change', refresh)
+find('.close').onclick = () => modal.close()
+find('#select').onclick = () => find('textarea').select()
+window.addEventListener('pageshow', refresh)
+refresh()
+</script>
+</body>
+</html>
