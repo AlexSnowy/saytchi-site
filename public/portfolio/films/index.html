@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fbf9f4">
+<title>Sundot &amp; Casa Alba · Films by Mijoz Bor</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf9f4;color:#142824;font-family:Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{margin:0 auto;padding:clamp(22px,4.5vh,56px) 0 44px;width:min(90%,1100px,calc(134svh - 38px))}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #14282442;padding-bottom:16px;margin-bottom:clamp(18px,3.5vh,40px)}
+h1{font-size:21px;letter-spacing:-.055em;margin:0;display:flex;align-items:center;gap:7px}
+h1 img{mix-blend-mode:multiply}
+.type,header span{font-size:11px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase}
+.films{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.21fr);gap:clamp(24px,4vw,66px);align-items:start}
+figure{margin:0;min-width:0}
+.screen{position:relative;background:#e1d9c6;border-radius:6px;overflow:hidden}
+video{display:block;width:100%;height:auto}
+.screen button{display:flex;position:absolute;inset:0;align-items:flex-end;justify-content:flex-start;border:0;padding:14px;background:transparent;cursor:pointer;color:white}
+.screen button:focus-visible{outline:4px solid white;outline-offset:-6px;box-shadow:inset 0 0 0 8px #112826}
+.screen span{display:flex;align-items:center;gap:9px;padding:11px 15px;background:#0c2421ef;border-radius:44px;font:600 13px Arial,sans-serif;font-variant-numeric:tabular-nums}
+.screen span:before{content:"";border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.screen button:hover span,.screen button:focus-visible span{background:#fff;color:#122d29}
+figcaption{padding-top:19px}
+figcaption .type{color:#4d625b;line-height:1.5}
+h2{font:normal clamp(35px,3.65vw,58px)/1.1 Georgia,serif;letter-spacing:-.054em;margin:5px 0 12px}
+p{max-width:54ch;margin:0;color:#40504b;font-size:clamp(15px,1.18vw,18px);line-height:1.48}
+figure+figure figcaption{padding-top:clamp(22px,3vw,42px)}
+@media(min-width:761px){
+ figure+figure h2{font-size:clamp(52px,5.7vw,82px);margin:8px 0 16px}
+}
+@media(max-width:760px){
+ main{width:min(91%,520px)}
+ .films{display:flex;flex-direction:column;gap:32px;align-items:stretch}
+ figure:first-child .screen{max-width:calc(39svh);margin:auto}
+ figure:first-child{width:100%;max-width:max(300px,39svh);margin:auto}
+ figure+figure{border-top:1px solid #14282433;padding-top:30px}
+ figcaption,figure+figure figcaption{padding-top:14px}
+ header span,.type{font-size:10px}
+ h1{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="/favicon.svg" width="32" height="32" alt="">Mijoz Bor</h1>
+    <span>Two short films</span>
+  </header>
+  <div class="films">
+    <figure>
+      <div class="screen">
+        <video width="720" height="1280" controls playsinline preload="none" poster="sundot.jpg" src="sundot.mp4" aria-label="Sundot. Tangerine and lime cans turn and land to a musical beat." aria-describedby="soda">
+          <a href="sundot.mp4">Watch Sundot</a>
+        </video>
+      </div>
+      <figcaption id="soda">
+        <div class="type">Product concept · 12s · Music</div>
+        <h2>Sundot</h2>
+        <p>Two flavours of a fictional soda. AI-assisted Python code wraps each label around the can. The cans land half a second apart, on consecutive beats of the original score.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="screen">
+        <video width="1280" height="720" controls playsinline preload="none" poster="casa-alba.jpg" src="casa-alba.mp4" aria-label="Casa Alba. A silent tour of a living room, dining area and bedroom." aria-describedby="casa">
+          <a href="casa-alba.mp4">Watch Casa Alba</a>
+        </video>
+      </div>
+      <figcaption id="casa">
+        <div class="type">Architectural study · 15s · Silent</div>
+        <h2>Casa Alba</h2>
+        <p>A single camera move through a fictional seaside apartment built in Three.js. Follow the terracotta accents from the cushions to the wall print and the bedroom throw.</p>
+      </figcaption>
+    </figure>
+  </div>
+</main>
+<script>
+const films = Array.from(document.querySelectorAll('video'))
+for (const video of films) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.setAttribute('aria-label', 'Play ' + video.closest('figure').querySelector('h2').textContent)
+  const label = document.createElement('span')
+  label.textContent = 'Play'
+  button.append(label)
+  video.after(button)
+  video.controls = false
+  video.addEventListener('play', () => {
+    for (const other of films) if (other !== video) other.pause()
+    video.controls = true
+    button.remove()
+  })
+  button.addEventListener('click', async () => {
+    video.controls = true
+    button.remove()
+    video.focus({preventScroll:true})
+    try {
+      await video.play()
+    } catch {
+      const link = document.createElement('a')
+      link.href = video.src
+      link.textContent = 'Open MP4'
+      video.closest('figure').querySelector('figcaption').append(link)
+    }
+  })
+}
+</script>
+</body>
+</html>
