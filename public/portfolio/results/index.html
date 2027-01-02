@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Class 10 maths · Results sync demo by Mijoz Bor</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#151f39;--low:#546079;--blue:#394ccc;--line:#dce1eb;--green:#006652}
+body{margin:0;background:#f4f6fa;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1100px,92%);margin:auto}
+header,footer,.line,.brand,.summary,.metric,.legend,.row,.actions{display:flex;align-items:center}
+header,footer,.line,.actions{justify-content:space-between;gap:14px}
+header{height:68px;border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:3px}
+.brand{text-decoration:none;font-weight:740;gap:8px;letter-spacing:-.4px}
+.brand img{border:1px solid var(--line);border-radius:10px}
+header span,footer,.note,.caption{font-size:13px;color:var(--low)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-1.7px}
+h2{font-size:19px;line-height:1.25;letter-spacing:-.5px}
+.title{padding:26px 0 22px}
+.title p{color:var(--low);margin-top:6px}
+.kicker{color:var(--blue);font-size:11px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase}
+button{cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #e89600;outline-offset:3px}
+#reset{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--low)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pad{padding:22px 24px}
+.summary{background:#192746;color:white;padding:21px 24px;gap:24px}
+.metric{flex:1;gap:14px}
+.big{font-size:32px;line-height:1.2;font-weight:650;letter-spacing:-1px}
+.summary p{font-size:13px;color:#d6def1;margin-bottom:3px}
+.circle{flex-shrink:0;width:58px;transform:rotate(-90deg)}
+#arc{transition:stroke-dasharray .4s ease}
+.bar{height:46px;width:1px;background:#475673}
+.legend,.row{display:grid;grid-template-columns:minmax(84px,1fr) 1.25fr 72px;gap:12px}
+.legend{font-size:12px;color:var(--low);margin:17px 0 7px}
+.end{text-align:right}
+.row{width:100%;padding:12px 8px;margin:0 -8px;box-sizing:content-box;border-radius:10px;text-align:left;font-size:15px}
+.row:hover{background:#f6f8fc}
+.row[aria-pressed=true]{background:#edf0ff}
+.name{font-weight:650}
+.track{background:#e3e7f2;border-radius:6px;overflow:hidden;height:8px}
+.fill{height:100%;background:var(--blue);display:block;border-radius:6px}
+.pending{font-size:13px;color:#895000}
+.note{line-height:1.5}
+#context{padding-top:13px}
+#feed{margin:14px 0 16px;list-style:none;padding:0}
+#feed li{display:grid;align-items:center;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+#feed li:last-child{border-bottom:0}
+#feed b{font-weight:650}
+.tag{display:inline-block;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:650;background:#eef1f7;color:#465575}
+.change{color:#2453a8;background:#e8efff}
+.done{color:#05604e;background:#def6ef}
+#sync{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;background:var(--blue);color:#fff;font-weight:650;border-radius:11px}
+#sync:hover{background:#303fa7}
+#status{font-size:14px;margin-top:12px;min-height:40px;color:var(--low)}
+#status.ready{color:var(--green);font-weight:620}
+.message{margin-top:16px}
+.bubble{margin-top:14px;border-left:3px solid #1e987e;padding:0 0 0 14px;font-size:15px;line-height:1.6}
+.message .note{padding-top:12px}
+footer{padding:19px 0 32px}
+footer a{flex-shrink:0}
+@media(max-width:900px){
+.pad,.summary{padding:18px}.summary{gap:14px}.circle{width:42px}.metric{gap:8px}.big{font-size:27px}.grid{gap:12px}.legend,.row{gap:6px}.summary p{font-size:12px}
+}
+@media(max-width:750px){
+.grid{display:flex;flex-direction:column;gap:14px}.grid>*{width:100%}
+.incoming{order:-1}.title{padding:19px 0}.title p{font-size:14px}.message{margin-top:14px}
+header{height:55px}header span{font-size:12px}h2{font-size:18px}
+#feed{margin:9px 0 10px}#feed li{padding:8px 0}#status{min-height:0}
+footer{flex-wrap:wrap}.legend{margin-top:12px}.row{padding-block:10px}
+}
+@media(max-width:390px){.pad,.summary{padding:15px}.circle{width:35px}.summary{gap:9px}.big{font-size:24px}.brand{font-size:15px}.brand img{width:28px;height:28px}header span,.caption{font-size:11px}.title .caption{display:none}#feed li{font-size:13px}.tag{font-size:11px}#status{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#arc{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a href="/en/" class="brand"><img width="33" height="33" alt="" src="/favicon.svg">Mijoz Bor</a>
+  <span>Interactive demo · Fictional data</span>
+</header>
+<main>
+  <div class="title line"><div><h1>Class 10 maths</h1><p>Quadratic equations · Weekly test 04</p></div><span class="caption">Teacher view</span></div>
+  <div class="grid">
+    <section class="panel" aria-label="Class results">
+      <div class="summary">
+        <div class="metric">
+          <svg class="circle" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#445373" stroke-width="7"/><circle id="arc" cx="32" cy="32" r="28" fill="none" stroke="#63e1c2" stroke-width="7" pathLength="100" stroke-linecap="round"/></svg>
+          <div><p>Class average</p><div class="big" id="average">—</div></div>
+        </div>
+        <div class="bar"></div>
+        <div class="metric"><div><p>Results recorded</p><div class="big" id="count">—</div></div></div>
+      </div>
+      <div class="pad">
+        <div class="line"><h2>Student tracker</h2><span class="caption">5 students</span></div>
+        <div class="legend" aria-hidden="true"><span>Student</span><span>Progress</span><span class="end">Score</span></div>
+        <div id="students" role="group" aria-label="Choose a student to preview their parent note"></div>
+        <p class="note" id="context">Select a student to preview their parent note. Pending scores stay out of the average.</p>
+      </div>
+    </section>
+    <div class="incoming">
+      <section class="panel pad">
+        <div class="actions"><span class="kicker">Incoming sheet</span><button id="reset" type="button">Reset demo</button></div>
+        <h2 style="margin-top:8px">Three rows just arrived</h2>
+        <ul id="feed"></ul>
+        <button id="sync" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 0 1 14.6-5l2.4 2.5m0-5v5h-5M20.5 13A8.5 8.5 0 0 1 6 18l-2.5-2.5m0 5v-5h5"/></svg>
+          <span id="syncText">Sync 3 rows</span>
+        </button>
+        <p id="status" role="status">Sync the sample sheet to update the average and the parent note. Then try it again.</p>
+      </section>
+    </div>
+  </div>
+  <section class="panel pad message">
+    <div class="line"><h2 id="noteHeading">Parent note</h2><span class="tag" id="badge">Draft only</span></div>
+    <div aria-live="polite"><p class="bubble" id="draft"></p></div>
+    <p class="note">A teacher reviews every draft. Nothing is sent.</p>
+  </section>
+  <noscript>Enable JavaScript to run the sample import.</noscript>
+</main>
+<footer><span>Runs in this tab. No live spreadsheet, student records or external services.</span><a href="/en/">Mijoz Bor ↗</a></footer>
+<script>
+'use strict';
+const roster = [
+  ['M01','Asha'], ['M02','Kabir'], ['M03','Isha'], ['M04','Dev'], ['M05','Neel']
+];
+const test = 'Q04', maximum = 20;
+function row(id, score, rev = 1) {
+  return { test, id, rev, score };
+}
+const initial = [row('M01',14),row('M02',16),row('M03',17),row('M04',11)];
+const incoming = [row('M01',18,2),row('M05',13),row('M02',16)];
+function sync(current, batch) {
+  const next = new Map(current);
+  const changes = [];
+  for (const item of batch) {
+    const prev = next.get(item.id);
+    let type;
+    if (item.test !== test || !roster.some(([id]) => id === item.id)
+      || !Number.isInteger(item.score) || item.score < 0 || item.score > maximum
+      || !Number.isInteger(item.rev) || item.rev < 1) type = 'Review';
+    else if (!prev) type = 'New';
+    else if (item.rev < prev.rev) type = 'Outdated';
+    else if (item.rev === prev.rev) type = item.score === prev.score ? 'Duplicate' : 'Review';
+    else type = 'Correction';
+    if (type === 'New' || type === 'Correction') next.set(item.id, item);
+    changes.push({type, item, before:prev?.score});
+  }
+  return {next, changes};
+}
+function stats(records) {
+  const n = records.size;
+  const sum = Array.from(records.values()).reduce((v,r) => v + r.score, 0);
+  return {n, average:n ? Math.round(sum * 1000 / (maximum*n)) / 10 : null};
+}
+function note(name, score) {
+  if (score === undefined) return 'The result for ' + name + ' is still pending. Check the source sheet before drafting an update.';
+  const tip = score >= 16 ? 'For a challenge, try solving the same equation by factoring and by using the quadratic formula.' :
+    'For practice, try substituting each root back into the original equation to check the answer.';
+  return 'Hello! ' + name + ' scored ' + score + ' out of 20 on this week’s quadratic equations test. ' + tip;
+}
+
+const $ = id => document.getElementById(id);
+let scores, chosen;
+function el(tag, name, content) {
+  const node = document.createElement(tag);
+  node.className = name;
+  if(content!==undefined) node.textContent = content;
+  return node;
+}
+function select(id) {
+  chosen = id;
+  const name = roster.find(r => r[0] === id)[1];
+  for(const button of $('students').children) button.setAttribute('aria-pressed',String(button.dataset.id === chosen));
+  $('draft').textContent = note(name, scores.get(id)?.score);
+  $('noteHeading').textContent = 'Parent note · ' + name;
+  $('badge').textContent = scores.has(id) ? 'Draft only' : 'On hold';
+}
+function render() {
+  const {average,n} = stats(scores);
+  $('average').textContent = average === null ? '—' : average + '%';
+  $('arc').setAttribute('stroke-dasharray',(average ?? 0)+' 100');
+  $('count').textContent = n + ' / ' + roster.length;
+  $('students').replaceChildren();
+  for(const [id,name] of roster){
+    const value = scores.get(id)?.score;
+    const b = el('button','row');
+    b.type = 'button';
+    b.dataset.id = id;
+    const track = el('span','track');
+    const fill = el('span','fill');
+    fill.style.width = (value ?? 0)*100/maximum + '%';
+    track.append(fill);
+    const score = value === undefined ? el('span','end pending','Pending') : el('span','end',value+' / '+maximum);
+    b.append(el('span','name',name),track,score);
+    b.addEventListener('click',()=>select(id));
+    $('students').append(b);
+  }
+  select(chosen);
+}
+function feed(changes, applied) {
+  $('feed').replaceChildren();
+  for (const {type,item,before} of changes) {
+    const label = roster.find(r=>r[0]===item.id)[1];
+    const changed = type === 'New' || type === 'Correction';
+    const row = el('li','');
+    const text = el('span','');
+    text.append(el('b','',label), ' · ' + (type==='Correction' ? before+' → ' : '') + item.score+' / '+maximum);
+    const badge = changed && applied ? (type==='New' ? 'Added' : 'Updated') : type;
+    row.append(text,el('span',changed ? (applied?'tag done':'tag change'):'tag',badge));
+    $('feed').append(row);
+  }
+}
+function reset() {
+  scores = sync(new Map(),initial).next;
+  chosen = 'M01';
+  $('syncText').textContent = 'Sync 3 rows';
+  $('status').className = '';
+  $('status').textContent = 'Sync the sample sheet to update the average and the parent note. Then try it again.';
+  render();
+  feed(sync(scores,incoming).changes,false);
+}
+$('sync').addEventListener('click',()=>{
+  const {next,changes} = sync(scores,incoming);
+  scores = next;
+  render();
+  feed(changes,true);
+  const edits = changes.filter(c=>c.type==='New' || c.type==='Correction').length;
+  $('status').className = 'ready';
+  $('status').textContent = (edits ? '2 records changed. 1 duplicate skipped.' : 'No changes. All 3 rows were already recorded.') + ' Class average ' + stats(scores).average + '%.';
+  $('syncText').textContent = 'Sync the same rows again';
+});
+$('reset').addEventListener('click',reset);
+reset();
+</script>
+</body>
+</html>
